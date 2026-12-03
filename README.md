@@ -1,20 +1,23 @@
 # Secure Backup website
 
-Source of [secure-backup-site.vercel.app](https://secure-backup-site.vercel.app), the landing page, user guide, security model, release notes and legal pages for [Secure Backup](https://github.com/abdulwalidal/secure-backup).
+Source of [awstudios.dev/securebackup](https://awstudios.dev/securebackup), the landing page, user guide, security model, release notes and legal pages for [Secure Backup](https://github.com/abdulwalidal/secure-backup).
 
 ## Pages
 
 | Path | File | Purpose |
 |---|---|---|
-| `/` | `index.html` | Product page: features, screenshots, comparison, downloads, FAQ |
-| `/guide` | `guide.html` | User guide: install, back up, Google Drive, restore, recovery, troubleshooting |
-| `/security` | `security.html` | Security model and limitations |
-| `/changelog` | `changelog.html` | Release notes, linked to GitHub issues |
-| `/privacy` | `privacy.html` | Privacy policy (linked from the Google OAuth consent screen: keep this URL stable) |
-| `/terms` | `terms.html` | Terms of service |
+| `/securebackup` | `securebackup/index.html` | Product page: features, screenshots, comparison, downloads, FAQ |
+| `/securebackup/guide` | `securebackup/guide.html` | User guide: install, back up, Google Drive, restore, recovery, troubleshooting |
+| `/securebackup/security` | `securebackup/security.html` | Security model and limitations |
+| `/securebackup/changelog` | `securebackup/changelog.html` | Release notes, linked to GitHub issues |
+| `/securebackup/privacy` | `securebackup/privacy.html` | Privacy policy (linked from the Google OAuth consent screen: keep this URL stable) |
+| `/securebackup/terms` | `securebackup/terms.html` | Terms of service |
 
 ## How it works
 
+- Everything lives in `securebackup/`, so the site is served under the `/securebackup` path. Internal links and assets use absolute `/securebackup/...` paths.
+- `awstudios.dev` belongs to the main Vercel project (lockra-website). Its `vercel.json` rewrites `/securebackup/*` to this project (`secure-backup-site.vercel.app/securebackup/*`).
+- This project's `vercel.json` sends `securebackup.awstudios.dev/*` to `awstudios.dev/securebackup/*` with a 308 redirect. It also redirects the old root URLs (`/privacy`, `/guide`, …) to their new paths, because the Google OAuth consent screen links to `/privacy`.
 - Plain HTML and CSS with no framework or build step. Vercel serves the files as-is (`cleanUrls` gives extensionless URLs).
 - `style.css` holds the whole design system (dark and light themes via CSS variables).
 - `theme.js` applies the saved or system theme before first paint; `site.js` handles the menu, theme toggle, screenshot tabs and the download buttons.
@@ -25,7 +28,7 @@ Source of [secure-backup-site.vercel.app](https://secure-backup-site.vercel.app)
 ## Local preview
 
 ```bash
-npx serve .          # or: python3 -m http.server 8000
+npx serve .          # then open http://localhost:3000/securebackup
 ```
 
 ## Deploy

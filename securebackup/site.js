@@ -80,14 +80,21 @@
     if (heroLabel) heroLabel.textContent = "Download for " + osNames[os];
   }
 
+  // Release files are named Secure-Backup-<version>-<os>-<arch>.<ext>
+  // (older Tauri default names are still recognised as a fallback).
   var matchers = {
-    "dl-appimage": /\.appimage$/i,
-    "dl-deb": /\.deb$/i,
-    "dl-msi": /\.msi$/i,
-    "dl-exe": /setup\.exe$|\.exe$/i,
+    "dl-deb": /linux-x64\.deb$|(amd64|x86_64)\.deb$/i,
+    "dl-deb-arm": /linux-arm64\.deb$|(arm64|aarch64)\.deb$/i,
+    "dl-rpm": /linux-x64\.rpm$|x86_64\.rpm$/i,
+    "dl-rpm-arm": /linux-arm64\.rpm$|aarch64\.rpm$/i,
+    "dl-appimage": /linux-x64\.appimage$|(amd64|x86_64)\.appimage$/i,
+    "dl-appimage-arm": /linux-arm64\.appimage$|(arm64|aarch64)\.appimage$/i,
+    "dl-exe": /windows-x64-setup\.exe$|x64-setup\.exe$/i,
+    "dl-msi": /windows-x64\.msi$|x64.*\.msi$/i,
     "dl-dmg": /\.dmg$/i
   };
-  var primaryFor = { linux: "dl-appimage", windows: "dl-msi", macos: "dl-dmg" };
+  var primaryFor = { linux: "dl-appimage", windows: "dl-exe", macos: "dl-dmg" };
+  if (os === "linux" && /aarch64|arm64/i.test(ua)) primaryFor.linux = "dl-appimage-arm";
   var releaseLine = document.getElementById("release-line");
 
   if (!document.getElementById("downloads")) return;
