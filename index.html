@@ -205,23 +205,25 @@
         <div class="grid grid-3">
           <div class="card dl-card reveal" data-os="linux">
             <div class="os"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2c-2.2 0-3.5 1.9-3.5 4.4 0 1.6-.6 2.9-1.6 4.4C5.6 12.6 4.5 14.6 4.5 17c0 1 .3 1.9.9 2.6-.6.4-.9.9-.9 1.4 0 .8 1.2 1 3 1h9c1.8 0 3-.2 3-1 0-.5-.3-1-.9-1.4.6-.7.9-1.6.9-2.6 0-2.4-1.1-4.4-2.4-6.2-1-1.5-1.6-2.8-1.6-4.4C15.5 3.9 14.2 2 12 2z"/><circle cx="10.3" cy="7" r=".6"/><circle cx="13.7" cy="7" r=".6"/></svg><h3>Linux</h3><span class="badge green">Supported</span></div>
-            <p>Ubuntu 22.04+, Debian 12+, Fedora 38+ and most modern x86_64 distributions.</p>
+            <p>Ubuntu 22.04+, Debian 12+, Fedora 38+ and most modern distributions. x64 and ARM64.</p>
             <div class="actions">
-              <a class="btn btn-primary" id="dl-appimage" href="https://github.com/abdulwalidal/secure-backup/releases/latest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>AppImage</a>
-              <a class="btn btn-secondary" id="dl-deb" href="https://github.com/abdulwalidal/secure-backup/releases/latest">.deb package</a>
+              <a class="btn btn-primary" id="dl-deb" href="https://github.com/abdulwalidal/secure-backup/releases/latest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>.deb (Ubuntu, Debian)</a>
+              <a class="btn btn-secondary" id="dl-appimage" href="https://github.com/abdulwalidal/secure-backup/releases/latest">AppImage (any distro)</a>
+              <a class="btn btn-secondary" id="dl-rpm" href="https://github.com/abdulwalidal/secure-backup/releases/latest">.rpm (Fedora, openSUSE)</a>
             </div>
+            <p class="alt-links">ARM64: <a id="dl-deb-arm" href="https://github.com/abdulwalidal/secure-backup/releases/latest">.deb</a> · <a id="dl-rpm-arm" href="https://github.com/abdulwalidal/secure-backup/releases/latest">.rpm</a> · <a id="dl-appimage-arm" href="https://github.com/abdulwalidal/secure-backup/releases/latest">AppImage</a></p>
           </div>
           <div class="card dl-card reveal" data-os="windows">
             <div class="os"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5 10.5 4.4v7.1H3zM12 4.2 21 3v8.5h-9zM3 12.5h7.5v7.1L3 18.5zM12 12.5h9V21l-9-1.2z"/></svg><h3>Windows</h3><span class="badge green">Supported</span></div>
             <p>Windows 10 (1803+) and Windows 11, x64. Uses the built-in WebView2 runtime.</p>
             <div class="actions">
-              <a class="btn btn-primary" id="dl-msi" href="https://github.com/abdulwalidal/secure-backup/releases/latest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>Installer (.msi)</a>
-              <a class="btn btn-secondary" id="dl-exe" href="https://github.com/abdulwalidal/secure-backup/releases/latest">Setup (.exe)</a>
+              <a class="btn btn-primary" id="dl-exe" href="https://github.com/abdulwalidal/secure-backup/releases/latest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>Installer (.exe)</a>
+              <a class="btn btn-secondary" id="dl-msi" href="https://github.com/abdulwalidal/secure-backup/releases/latest">.msi (IT / managed installs)</a>
             </div>
           </div>
           <div class="card dl-card reveal" data-os="macos">
             <div class="os"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.4 12.6c0-2.5 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.8-1.7 0-3.2 1-4.1 2.5-1.7 3-.4 7.4 1.3 9.8.8 1.2 1.8 2.5 3 2.5 1.2-.1 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.3-.9-2.2-4z"/><path d="M14.3 4.9c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4z"/></svg><h3>macOS</h3><span class="badge amber">Preview</span></div>
-            <p>macOS 11+. Builds are produced but not yet tested on real hardware.</p>
+            <p>macOS 11+, one universal download for Intel and Apple Silicon. Not yet tested on real hardware.</p>
             <div class="actions">
               <a class="btn btn-secondary" id="dl-dmg" href="https://github.com/abdulwalidal/secure-backup/releases/latest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>Disk image (.dmg)</a>
               <a class="btn btn-secondary" href="/guide#build">Build from source</a>
@@ -229,6 +231,7 @@
           </div>
         </div>
         <p class="release-line" id="release-line">Installers are published on the <a href="https://github.com/abdulwalidal/secure-backup/releases">GitHub releases page</a>.</p>
+        <p class="release-line"><a class="btn btn-secondary btn-sm" href="https://github.com/abdulwalidal/secure-backup/releases">All releases and older versions</a></p>
       </div>
     </section>
 
@@ -263,6 +266,7 @@
           <h4>Product</h4>
           <a href="/#features">Features</a>
           <a href="/#download">Download</a>
+          <a href="https://github.com/abdulwalidal/secure-backup/releases">All releases</a>
           <a href="/changelog">What's new</a>
           <a href="https://github.com/abdulwalidal/secure-backup/blob/main/ROADMAP.md">Roadmap</a>
         </div>

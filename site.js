@@ -80,14 +80,21 @@
     if (heroLabel) heroLabel.textContent = "Download for " + osNames[os];
   }
 
+  // Tauri file names: _amd64.deb / _arm64.deb, x86_64.rpm / aarch64.rpm,
+  // _amd64.AppImage / _aarch64.AppImage, _x64-setup.exe, _x64_en-US.msi, _universal.dmg
   var matchers = {
-    "dl-appimage": /\.appimage$/i,
-    "dl-deb": /\.deb$/i,
-    "dl-msi": /\.msi$/i,
-    "dl-exe": /setup\.exe$|\.exe$/i,
+    "dl-deb": /(amd64|x86_64)\.deb$/i,
+    "dl-deb-arm": /(arm64|aarch64)\.deb$/i,
+    "dl-rpm": /x86_64\.rpm$/i,
+    "dl-rpm-arm": /aarch64\.rpm$/i,
+    "dl-appimage": /(amd64|x86_64)\.appimage$/i,
+    "dl-appimage-arm": /(arm64|aarch64)\.appimage$/i,
+    "dl-exe": /x64-setup\.exe$/i,
+    "dl-msi": /x64.*\.msi$/i,
     "dl-dmg": /\.dmg$/i
   };
-  var primaryFor = { linux: "dl-appimage", windows: "dl-msi", macos: "dl-dmg" };
+  var primaryFor = { linux: "dl-appimage", windows: "dl-exe", macos: "dl-dmg" };
+  if (os === "linux" && /aarch64|arm64/i.test(ua)) primaryFor.linux = "dl-appimage-arm";
   var releaseLine = document.getElementById("release-line");
 
   if (!document.getElementById("downloads")) return;
