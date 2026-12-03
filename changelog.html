@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What’s new · Secure Backup</title>
+  <meta name="description" content="Release notes for Secure Backup: every fix and improvement, linked to its GitHub issue.">
+  <link rel="canonical" href="https://secure-backup-site.vercel.app/changelog">
+  <meta name="theme-color" content="#09090b">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="What’s new · Secure Backup">
+  <meta property="og:description" content="Release notes for Secure Backup: every fix and improvement, linked to its GitHub issue.">
+  <meta property="og:url" content="https://secure-backup-site.vercel.app/changelog">
+  <meta property="og:image" content="https://secure-backup-site.vercel.app/images/dashboard.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/icons/logo.svg" type="image/svg+xml">
+  <link rel="icon" href="/icons/icon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="/icons/32x32.png">
+  <link rel="apple-touch-icon" href="/icons/128x128.png">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/theme.js"></script>
+  <script src="/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="/"><img src="/icons/logo.svg" alt="" width="28" height="28">Secure Backup</a>
+      <nav class="nav-links" id="nav-links" aria-label="Main"><a href="/#features">Features</a><a href="/guide">Guide</a><a href="/security">Security</a><a href="/changelog" aria-current="page">What's new</a><a href="/#download">Download</a></nav>
+      <div class="nav-actions">
+        <a class="btn btn-secondary btn-sm" href="https://github.com/abdulwalidal/secure-backup" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg><span class="github-label">GitHub</span></a>
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle light and dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
+        <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <div class="page-hero"><div class="container"><h1>What’s new</h1><p class="lead">Changes to Secure Backup, newest first. Every item links to its issue on GitHub.</p></div></div>
+    <div class="container" style="padding:48px 24px 96px;max-width:900px">
+      <article class="release">
+        <header><h2>Reliability &amp; security update</h2><span class="badge blue">Next release</span></header>
+        <p class="muted">The result of a full QA pass of the app: 22 issues found and fixed, 33 new automated tests (114 in total).</p>
+        <div class="change-group"><h3><svg style="width:20px;height:20px;color:var(--accent)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>Google Drive sign-in</h3><ul><li><a class="issue" href="https://github.com/abdulwalidal/secure-backup/issues/75">#75</a><span>Fixed <strong>“Access denied – contact the developer”</strong> for anyone who downloaded the app. Builds now ship a real OAuth client, send the client secret Google requires, and request only non-sensitive scopes, so no Google verification is needed.</span></li><li><a class="issue" href="https://github.com/abdulwalidal/secure-backup/issues/75">#75</a><span>New <strong>Settings → Advanced</strong> option to use your own Google OAuth client, with clear messages for common sign-in errors and up to 5 minutes for 2-step verification.</span></li></ul></div><div class="change-group"><h3><svg style="width:20px;height:20px;color:var(--accent)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>Cloud sync & recovery</h3><ul><li><a class="issue" href="https://github.com/abdulwalidal/secure-backup/issues/76">#76</a><span>Google Drive listings follow pagination: snapshots with <strong>more than 100 files</strong> (and vaults with more than 100 snapshots) now restore completely.</span></li><li><a class="issue" href="https://github.com/abdulwalidal/secure-backup/issues/77">#77</a><span>Unencrypted snapshots no longer upload the wrong content for files that share a name (like several <code>README.md</code> files).</span></li><li><a class="issue" href="https://github.com/abdulwalidal/secure-backup/issues/78">#78</a><span>A sync with missing or failed files is reported as incomplete and never marked as synced; re-running it resumes where it stopped.</span></li><li><a class="issue" href="https://github.com/abdulwalidal/secure-backup/issues/79">#79</a><span>Large files use resumable, chunked uploads and streaming downloads; long syncs refresh the Google session automatically.</span></li><li><a class="issue" href="https://github.com/abdulwalidal/secure-backup/issues/80">#80</a><span>Temporary Google Drive errors (rate limits, 5xx) are now actually retried.</span></li><li><a class="issue" href="https://github.com/abdulwalidal/secure-backup/issues/81">#81</a><span><strong>Restore from Google Drive</strong> directly in the app, plus a “Scan Google Drive” button for snapshots made on other computers.</span></li></ul></div><div class="change-group"><h3><svg style="width:20px;height:20px;color:var(--accent)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>Restore safety</h3><ul><li><a class="issue" href="https://github.com/abdulwalidal/secure-backup/issues/82">#82</a><span>New <strong>Keep Both</strong> option; <strong>Skip</strong> is now the default and <strong>Overwrite</strong> asks for confirmation.</span></li><li><a class="issue" href="https://github.com/abdulwalidal/secure-backup/issues/83">#83</a><span>Protection against a tampered backup whose encrypted manifest was replaced with a plaintext one.</span></li><li><a class="issue" href="https://github.com/abdulwalidal/secure-backup/issues/84">#84</a><span>Snapshot IDs are validated everywhere, so nothing outside the backup vault can be read or uploaded.</span></li></ul></div><div class="change-group"><h3><svg style="width:20px;height:20px;color:var(--accent)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Backup engine</h3><ul><li><a class="issue" href="https://github.com/abdulwalidal/secure-backup/issues/33">#33</a><span>New <strong>SECBKP02 streaming encryption</strong>: files are processed in 1 MiB chunks, so memory use stays flat for any file size. Older backups still restore.</span></li><li><a class="issue" href="https://github.com/abdulwalidal/secure-backup/issues/87">#87</a><span>Exclusion patterns like <code>*.log</code> and <code>docs/*.md</code> now work, and the folder preview matches what is actually backed up.</span></li><li><a class="issue" href="https://github.com/abdulwalidal/secure-backup/issues/88">#88</a><span>A blank passphrase is rejected instead of silently creating an unencrypted backup.</span></li><li><a class="issue" href="https://github.com/abdulwalidal/secure-backup/issues/89">#89</a><span>Two backups of the same folder in the same second no longer merge into one.</span></li><li><a class="issue" href="https://github.com/abdulwalidal/secure-backup/issues/90">#90</a><span>Unreadable files are skipped and listed after the backup instead of aborting it.</span></li><li><a class="issue" href="https://github.com/abdulwalidal/secure-backup/issues/91">#91</a><span>Backups of folders with <code>..</code> in their name can be deleted.</span></li><li><a class="issue" href="https://github.com/abdulwalidal/secure-backup/issues/92">#92</a><span>Backing up your home folder no longer copies the app’s own vault and database.</span></li><li><a class="issue" href="https://github.com/abdulwalidal/secure-backup/issues/93">#93</a><span>Failed backups clean up after themselves, and database errors are reported.</span></li><li><a class="issue" href="https://github.com/abdulwalidal/secure-backup/issues/94">#94</a><span>Files are hashed while they are written, so a file edited during a backup can no longer make that snapshot unrestorable.</span></li></ul></div><div class="change-group"><h3><svg style="width:20px;height:20px;color:var(--accent)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>App & interface</h3><ul><li><a class="issue" href="https://github.com/abdulwalidal/secure-backup/issues/85">#85</a><span>A strict Content Security Policy now protects the app window.</span></li><li><a class="issue" href="https://github.com/abdulwalidal/secure-backup/issues/86">#86</a><span>The passphrase generator uses a cryptographically secure random source (192-bit passphrases).</span></li><li><a class="issue" href="https://github.com/abdulwalidal/secure-backup/issues/95">#95</a><span>Unencrypted backups are never uploaded to Google Drive automatically, and messages only say “encrypted” when it is true.</span></li><li><a class="issue" href="https://github.com/abdulwalidal/secure-backup/issues/96">#96</a><span>Snapshot history no longer freezes the window, shows correct dates after recovery, and drops a made-up storage quota.</span></li></ul></div>
+        <p class="muted" style="margin-top:24px">Upgrading is safe: snapshots made with earlier versions can still be restored.</p>
+      </article>
+      <article class="release">
+        <header><h2>v0.1.0</h2><span class="badge">Initial preview</span></header>
+        <p class="muted">First public preview: encrypted local snapshots (AES-256-GCM, Argon2id), Google Drive sync, catalog rebuild from the cloud, and the React desktop interface.</p>
+      </article>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="about">
+          <a class="brand" href="/"><img src="/icons/logo.svg" alt="" width="28" height="28">Secure Backup</a>
+          <p>Free, open-source, client-side encrypted backups with verified restores and an optional Google Drive copy.</p>
+        </div>
+        <div>
+          <h4>Product</h4>
+          <a href="/#features">Features</a>
+          <a href="/#download">Download</a>
+          <a href="/changelog">What's new</a>
+          <a href="https://github.com/abdulwalidal/secure-backup/blob/main/ROADMAP.md">Roadmap</a>
+        </div>
+        <div>
+          <h4>Docs</h4>
+          <a href="/guide">User guide</a>
+          <a href="/security">Security model</a>
+          <a href="https://github.com/abdulwalidal/secure-backup/blob/main/docs/HOW_IT_WORKS.md">How it works</a>
+          <a href="https://github.com/abdulwalidal/secure-backup/blob/main/docs/GOOGLE_OAUTH_SETUP.md">Google Drive setup</a>
+        </div>
+        <div>
+          <h4>Project</h4>
+          <a href="https://github.com/abdulwalidal/secure-backup">Source code</a>
+          <a href="https://github.com/abdulwalidal/secure-backup/issues/new/choose">Report a bug</a>
+          <a href="/privacy">Privacy policy</a>
+          <a href="/terms">Terms of service</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> AW Studios · Released under the <a href="https://github.com/abdulwalidal/secure-backup/blob/main/LICENSE">MIT License</a></span>
+        <span>Not affiliated with Google. Google Drive is a trademark of Google LLC.</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

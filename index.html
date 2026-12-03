@@ -1,752 +1,291 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Secure Backup - Open-Source Zero-Knowledge Desktop Backup</title>
-  <meta name="description" content="Open-source zero-knowledge desktop backup engineered in Rust, Tauri 2, and TypeScript. Authenticated AES-256-GCM encryption with Google Drive cloud sync.">
-  <meta property="og:title" content="Secure Backup - Zero-Knowledge Desktop Backup">
-  <meta property="og:description" content="Open-source zero-knowledge desktop backup application with authenticated AES-256-GCM encryption and private Google Drive synchronization.">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Secure Backup: encrypted backups you can actually restore</title>
+  <meta name="description" content="Free, open-source desktop app that encrypts your folders locally, verifies every restore, and keeps an encrypted copy in your Google Drive. Linux and Windows.">
+  <link rel="canonical" href="https://secure-backup-site.vercel.app/">
+  <meta name="theme-color" content="#09090b">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://abdulwalidal.github.io/secure-backup/">
-  <meta property="og:image" content="https://abdulwalidal.github.io/secure-backup/icons/icon.png">
+  <meta property="og:title" content="Secure Backup: encrypted backups you can actually restore">
+  <meta property="og:description" content="Free, open-source desktop app that encrypts your folders locally, verifies every restore, and keeps an encrypted copy in your Google Drive. Linux and Windows.">
+  <meta property="og:url" content="https://secure-backup-site.vercel.app/">
+  <meta property="og:image" content="https://secure-backup-site.vercel.app/images/dashboard.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Secure Backup - Zero-Knowledge Desktop Backup">
-  <meta name="twitter:description" content="Client-side zero-knowledge encrypted backups for Linux, Windows, and macOS.">
-  <meta name="twitter:image" content="https://abdulwalidal.github.io/secure-backup/icons/icon.png">
-  <link rel="canonical" href="https://abdulwalidal.github.io/secure-backup/">
-  <link rel="stylesheet" href="style.css">
-  <link rel="icon" type="image/x-icon" href="icons/icon.ico">
-  <link rel="icon" type="image/png" sizes="32x32" href="icons/32x32.png">
-  <link rel="apple-touch-icon" sizes="128x128" href="icons/128x128.png">
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "Secure Backup",
-    "operatingSystem": "Linux, Windows, macOS",
-    "applicationCategory": "SecurityApplication",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
-    },
-    "description": "Open-source zero-knowledge desktop backup application with authenticated AES-256-GCM encryption and Google Drive cloud synchronization.",
-    "author": {
-      "@type": "Person",
-      "name": "AW Studios",
-      "url": "https://github.com/abdulwalidal"
-    }
-  }
-  </script>
+  <link rel="icon" href="/icons/logo.svg" type="image/svg+xml">
+  <link rel="icon" href="/icons/icon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="/icons/32x32.png">
+  <link rel="apple-touch-icon" href="/icons/128x128.png">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/theme.js"></script>
+  <script src="/site.js" defer></script>
 </head>
 <body>
-
-  <!-- Interactive Ambient Spotlight Canvas -->
-  <div id="ambient-spotlight" class="ambient-spotlight" aria-hidden="true"></div>
-  <div class="tech-grid-overlay" aria-hidden="true"></div>
-
-  <!-- Navigation Header -->
-  <header>
-    <div class="container nav-bar">
-      <a href="index.html" class="brand">
-        <div class="brand-icon">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
-            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-          </svg>
-        </div>
-        <span class="brand-title">Secure Backup</span>
-      </a>
-      <nav class="nav-links">
-        <a href="#features">Features</a>
-        <a href="#security">Security</a>
-        <a href="#how-it-works">How It Works</a>
-        <a href="#downloads">Download</a>
-        <a href="#faq">FAQ</a>
-        <a href="privacy.html">Privacy</a>
-        <a href="terms.html">Terms</a>
-        <a href="https://github.com/abdulwalidal/secure-backup" target="_blank" rel="noopener noreferrer" class="btn-github">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
-          </svg>
-          <span>GitHub</span>
-        </a>
-      </nav>
-      <div class="header-actions">
-        <button id="theme-toggle" class="btn-icon" aria-label="Toggle color theme" title="Toggle light/dark mode">
-          <svg id="moon-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-          </svg>
-          <svg id="sun-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none;">
-            <circle cx="12" cy="12" r="5"></circle>
-            <line x1="12" y1="1" x2="12" y2="3"></line>
-            <line x1="12" y1="21" x2="12" y2="23"></line>
-            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-            <line x1="1" y1="12" x2="3" y2="12"></line>
-            <line x1="21" y1="12" x2="23" y2="12"></line>
-            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-          </svg>
-        </button>
-        <button id="mobile-menu-btn" class="btn-icon mobile-only" aria-label="Toggle navigation menu">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <line x1="3" y1="12" x2="21" y2="12"></line>
-            <line x1="3" y1="6" x2="21" y2="6"></line>
-            <line x1="3" y1="18" x2="21" y2="18"></line>
-          </svg>
-        </button>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="/"><img src="/icons/logo.svg" alt="" width="28" height="28">Secure Backup</a>
+      <nav class="nav-links" id="nav-links" aria-label="Main"><a href="/#features">Features</a><a href="/guide">Guide</a><a href="/security">Security</a><a href="/changelog">What's new</a><a href="/#download">Download</a></nav>
+      <div class="nav-actions">
+        <a class="btn btn-secondary btn-sm" href="https://github.com/abdulwalidal/secure-backup" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg><span class="github-label">GitHub</span></a>
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle light and dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
+        <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
       </div>
     </div>
   </header>
+  <main id="main">
 
-  <main class="container">
-    <!-- Hero Section -->
     <section class="hero">
-      <div class="version-badge">
-        <span class="badge-dot"></span>
-        <span>Version 0.1.0 • Built with Rust & Tauri 2</span>
-      </div>
-      <h1>Zero-Knowledge Desktop Backup</h1>
-      <p>An open-source desktop application engineered with authenticated AES-256-GCM encryption and Argon2id key derivation. Your files are encrypted locally before optional synchronization to personal cloud vaults.</p>
-
-      <div class="hero-actions">
-        <a href="#downloads" id="hero-download-btn" class="btn-primary">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-            <polyline points="7 10 12 15 17 10"/>
-            <line x1="12" y1="15" x2="12" y2="3"/>
-          </svg>
-          <span id="hero-download-label">Download for Linux (x86_64)</span>
-        </a>
-        <a href="#security" class="btn-secondary">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-          </svg>
-          <span>Security Architecture</span>
-        </a>
-      </div>
-
-      <!-- App Interface Preview Mockup -->
-      <div class="app-preview-card">
-        <div class="preview-header">
-          <div class="preview-dots">
-            <span class="dot dot-red"></span>
-            <span class="dot dot-yellow"></span>
-            <span class="dot dot-green"></span>
-          </div>
-          <div class="preview-title">Secure Backup — Snapshot History & Verification</div>
+      <div class="container">
+        <span class="eyebrow"><span class="dot"></span>Free &amp; open source · Linux and Windows</span>
+        <h1>Encrypted backups you can <span class="gradient-text">actually restore</span></h1>
+        <p class="lead">Secure Backup encrypts your folders on your own computer, keeps verified snapshots, and stores an encrypted off-site copy in your Google Drive. Every restore is checked file by file before anything is written.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" id="hero-download" href="#download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg><span id="hero-download-label">Download free</span></a>
+          <a class="btn btn-secondary" href="https://github.com/abdulwalidal/secure-backup" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>View source</a>
         </div>
-        <div class="preview-body">
-          <div class="preview-meta-row">
-            <span class="tag-badge">AES-256-GCM</span>
-            <span class="tag-badge tag-success">Argon2id Verified</span>
-            <span class="tag-badge tag-cloud">Google Drive Synced</span>
-          </div>
-          <div class="preview-snapshot-row">
-            <div class="snapshot-col">
-              <strong>Source:</strong> <code>~/Documents/Personal-Vault</code>
-            </div>
-            <div class="snapshot-col">
-              <strong>Files:</strong> 1,420 files (248.5 MB)
-            </div>
-            <div class="snapshot-col">
-              <span class="status-pill status-ready">Encrypted & Verified</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Animated Encryption & Cloud Pipeline Visualizer -->
-      <div class="pipeline-visualizer-card reveal-on-scroll">
-        <div class="pipeline-header">
-          <div class="pipeline-badge">
-            <span class="live-dot"></span> LIVE ENCRYPTION & CLOUD SYNC PIPELINE
-          </div>
-          <span class="pipeline-status" id="pipeline-status-text">Encrypting files in local memory...</span>
-        </div>
-
-        <div class="pipeline-stage-grid">
-          <!-- Node 1: Local Plaintext Files -->
-          <div class="pipeline-node" id="pnode-local">
-            <div class="node-icon-box">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path>
-                <polyline points="13 2 13 9 20 9"></polyline>
-              </svg>
-            </div>
-            <h4>Plaintext Files</h4>
-            <div class="node-code-preview" id="preview-plaintext">
-              <span>documents.pdf</span>
-              <span class="file-size">42.8 MB</span>
-            </div>
-          </div>
-
-          <!-- Connector 1 -> 2: Argon2id + AES-256 Engine -->
-          <div class="pipeline-flow-connector">
-            <div class="particle-track">
-              <div class="flowing-particle" id="particle-1"></div>
-            </div>
-            <div class="crypto-lock-badge" title="Argon2id + AES-256-GCM authenticated cipher">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
-                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-              </svg>
-              <span>AES-256-GCM</span>
-            </div>
-          </div>
-
-          <!-- Node 2: Opaque Ciphertext Chunks -->
-          <div class="pipeline-node" id="pnode-cipher">
-            <div class="node-icon-box node-cipher-box">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect>
-                <rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect>
-                <line x1="6" y1="6" x2="6.01" y2="6"></line>
-                <line x1="6" y1="18" x2="6.01" y2="18"></line>
-              </svg>
-            </div>
-            <h4>AES Ciphertext Chunks</h4>
-            <div class="node-code-preview" id="preview-ciphertext">
-              <span class="cipher-hex">a7e9 82d1 b45f</span>
-              <span class="cipher-tag">AEAD 16B TAG OK</span>
-            </div>
-          </div>
-
-          <!-- Connector 2 -> 3: TLS Cloud Sync Stream -->
-          <div class="pipeline-flow-connector">
-            <div class="particle-track">
-              <div class="flowing-particle particle-cloud" id="particle-2"></div>
-            </div>
-            <div class="crypto-lock-badge cloud-sync-badge">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polyline points="16 16 12 12 8 16"/>
-                <line x1="12" y1="12" x2="12" y2="21"/>
-                <path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/>
-              </svg>
-              <span>PKCE Sync</span>
-            </div>
-          </div>
-
-          <!-- Node 3: Cloud Vault Storage -->
-          <div class="pipeline-node" id="pnode-cloud">
-            <div class="node-icon-box node-cloud-box">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"></path>
-              </svg>
-            </div>
-            <h4>Google Drive Vault</h4>
-            <div class="node-code-preview" id="preview-cloud">
-              <span class="vault-status-text">Opaque Storage</span>
-              <span class="zero-knowledge-pill">0% Plaintext Leak</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="pipeline-footer-bar">
-          <div class="terminal-feed">
-            <span class="term-prefix">&gt;</span>
-            <span class="term-log" id="term-stream-log">argon2id(pw, salt) derived 256-bit key in 312ms</span>
-          </div>
-          <div class="vault-stat">
-            <span>Client Memory: <strong>0 B Leaked</strong></span>
-          </div>
-        </div>
-      </div>
-
-    </section>
-
-    <!-- Features Grid -->
-    <section id="features" class="section-block">
-      <div class="section-header">
-        <h2>Engineered for Privacy & Sovereign Ownership</h2>
-        <p>No subscriptions, no intermediary relay servers, and no unencrypted cloud exposure.</p>
-      </div>
-
-      <div class="features-grid">
-        <div class="feature-card reveal-on-scroll">
-          <div class="feature-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
-              <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-            </svg>
-          </div>
-          <h3>Client-Side Zero-Knowledge</h3>
-          <p>Your master passphrase never leaves your machine. Keys are derived in RAM with Argon2id and random 16-byte salts, producing authenticated AES-256-GCM ciphertexts.</p>
-        </div>
-
-        <div class="feature-card reveal-on-scroll">
-          <div class="feature-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/>
-            </svg>
-          </div>
-          <h3>Direct Google Drive Sync</h3>
-          <p>Link your personal Google account via OAuth 2.0 PKCE to sync encrypted archives directly into your own private storage vault with automated exponential backoff.</p>
-        </div>
-
-        <div class="feature-card reveal-on-scroll">
-          <div class="feature-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <polyline points="9 11 12 14 22 4"/>
-              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
-            </svg>
-          </div>
-          <h3>Instant Test-Unlock Verification</h3>
-          <p>Validate your passphrase and test-decrypt snapshot manifests in memory without extracting payloads to disk. Catch forgotten passphrases before disaster strikes.</p>
-        </div>
-
-        <div class="feature-card reveal-on-scroll">
-          <div class="feature-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-              <polyline points="7 10 12 15 17 10"/>
-              <line x1="12" y1="15" x2="12" y2="3"/>
-            </svg>
-          </div>
-          <h3>Disaster Recovery Catalog</h3>
-          <p>If your local machine is lost or wiped, Secure Backup discovers remote snapshot manifests from your cloud vault and restores your full snapshot ledger automatically.</p>
-        </div>
-
-        <div class="feature-card reveal-on-scroll">
-          <div class="feature-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <ellipse cx="12" cy="5" rx="9" ry="3"/>
-              <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/>
-              <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
-            </svg>
-          </div>
-          <h3>Local SQLite Ledger</h3>
-          <p>Track historical snapshots, file counts, hashes, and cloud sync states in an embedded SQLite database. Operates 100% offline with zero cloud dependency.</p>
-        </div>
-
-        <div class="feature-card reveal-on-scroll">
-          <div class="feature-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <polyline points="16 18 22 12 16 6"/>
-              <polyline points="8 6 2 12 8 18"/>
-            </svg>
-          </div>
-          <h3>100% Free & Open Source</h3>
-          <p>No proprietary lock-in, no telemetry, and no third-party tracking. Auditable Rust codebase licensed under the permissive MIT License.</p>
-        </div>
-      </div>
-
-      <!-- Interactive Zero-Knowledge Playground & Scrambler -->
-      <div class="crypto-playground-card reveal-on-scroll">
-        <div class="playground-top">
-          <div class="playground-title-box">
-            <span class="badge-mini">INTERACTIVE PLAYGROUND</span>
-            <h3>Test In-Memory Zero-Knowledge Scrambling</h3>
-            <p>Type any sensitive phrase below to see how client-side AES-256-GCM AEAD transforms it into unreadable ciphertext before it leaves your device.</p>
-          </div>
-        </div>
-
-        <div class="scrambler-split">
-          <div class="scrambler-pane">
-            <label for="scrambler-input">Plaintext Input (Local RAM only):</label>
-            <div class="input-wrapper">
-              <input type="text" id="scrambler-input" value="My confidential passport and bank records" placeholder="Type anything sensitive...">
-              <button id="scrambler-reset-btn" class="btn-micro" title="Reset to sample text">Reset</button>
-            </div>
-            <div class="scrambler-subtext">
-              <span>Argon2id Salt: <code id="mock-salt">0x4a91...e82c</code></span>
-              <span>Memory Overhead: <strong>19 MiB</strong></span>
-            </div>
-          </div>
-
-          <div class="scrambler-arrow">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <line x1="5" y1="12" x2="19" y2="12"></line>
-              <polyline points="12 5 19 12 12 19"></polyline>
-            </svg>
-          </div>
-
-          <div class="scrambler-pane scrambler-pane-out">
-            <div class="pane-out-header">
-              <label>AES-256-GCM Ciphertext Payload:</label>
-              <span class="aead-tag-status" id="aead-status-badge">16-BYTE AEAD TAG OK</span>
-            </div>
-            <div class="ciphertext-display" id="scrambler-output">
-              d84f a901 e312 bc45 77fa 1098 2eec 6841 99ab 4f21
-            </div>
-            <div class="scrambler-subtext">
-              <span>Fresh Nonce: <code id="mock-nonce">0x7f23...1109</code></span>
-              <span>Cloud Exposure: <strong class="text-safe">0 Bytes Plaintext</strong></span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-    </section>
-
-    <!-- How It Works Flow -->
-    <section id="how-it-works" class="section-block">
-      <div class="section-header">
-        <h2>How It Works</h2>
-        <p>Four simple steps to impenetrable, verifiable backups.</p>
-      </div>
-
-      <div class="steps-grid">
-        <div class="step-card reveal-on-scroll">
-          <div class="step-number">01</div>
-          <h4>Select Source Directory</h4>
-          <p>Pick any local folder or project. Secure Backup scans files and computes SHA-256 integrity hashes.</p>
-        </div>
-        <div class="step-card reveal-on-scroll">
-          <div class="step-number">02</div>
-          <h4>Derive Keys with Argon2id</h4>
-          <p>Your passphrase is hashed into a 256-bit key using Argon2id with 19 MiB memory cost and fresh OS salts.</p>
-        </div>
-        <div class="step-card reveal-on-scroll">
-          <div class="step-number">03</div>
-          <h4>AES-256-GCM Encryption</h4>
-          <p>Files and manifests are encrypted with authenticated ciphertexts and 12-byte cryptographically random nonces.</p>
-        </div>
-        <div class="step-card reveal-on-scroll">
-          <div class="step-number">04</div>
-          <h4>Sync & Disaster Restore</h4>
-          <p>Upload encrypted snapshots to Google Drive. Restore anytime locally or reconstruct catalog on a fresh PC.</p>
+        <p class="hero-note">No account · No subscription · Your passphrase never leaves your computer</p>
+        <div class="hero-shot reveal">
+          <div class="window-bar"><span></span><span></span><span></span><em>Secure Backup</em></div>
+          <img src="/images/dashboard.png" alt="Secure Backup dashboard: a folder selected for an encrypted snapshot with exclusion filters and Google Drive sync" width="2880" height="1800" fetchpriority="high">
         </div>
       </div>
     </section>
 
-    <!-- Security Deep-Dive -->
-    <section id="security" class="section-block">
-      <div class="section-header">
-        <h2>Cryptographic Specification & Threat Model</h2>
-        <p>Transparent, auditable security primitives implemented in pure Rust.</p>
-      </div>
+    <div class="trust"><div class="container"><ul>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>AES-256-GCM</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Argon2id</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Verified restores</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Rust core</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Tauri 2 desktop app</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>MIT licensed</li>
+    </ul></div></div>
 
-      <div class="spec-table-card reveal-on-scroll">
-        <table class="spec-table">
-          <thead>
-            <tr>
-              <th>Security Component</th>
-              <th>Primitive / Standard</th>
-              <th>Technical Specification</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>Key Derivation</strong></td>
-              <td>Argon2id (v0x13)</td>
-              <td>19 MiB memory cost, 2 iterations, 1 lane, 16-byte random salt from OS CSPRNG.</td>
-            </tr>
-            <tr>
-              <td><strong>Symmetric Cipher</strong></td>
-              <td>AES-256-GCM</td>
-              <td>Authenticated encryption with associated data (AEAD), unique 12-byte nonce per file.</td>
-            </tr>
-            <tr>
-              <td><strong>Integrity Verification</strong></td>
-              <td>SHA-256 & GCM Tag</td>
-              <td>Every file verified via SHA-256 hash plus AES-GCM 16-byte polynomial authenticator tag.</td>
-            </tr>
-            <tr>
-              <td><strong>Cloud Auth Protocol</strong></td>
-              <td>OAuth 2.0 PKCE</td>
-              <td>SHA-256 Code Challenge with loopback redirect on localhost. Restricted <code>drive.file</code> scope.</td>
-            </tr>
-            <tr>
-              <td><strong>Network Resiliency</strong></td>
-              <td>Exponential Backoff</td>
-              <td>Automated retry on 429 / 5xx responses with randomized exponential jitter.</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <div class="highlight-box">
-        <strong>Zero-Knowledge Promise:</strong> Your passphrase is never saved to disk, transmitted over the wire, or written to SQLite. Neither Google, cloud providers, nor the application developers have access to your keys or decryption data.
-      </div>
-    </section>
-
-    
-    <!-- Visual Comparison Matrix -->
-    <section class="section-block reveal-on-scroll">
-      <div class="section-header">
-        <h2>How Secure Backup Compares</h2>
-        <p>Why privacy-conscious engineers choose client-side encryption over raw cloud storage.</p>
-      </div>
-
-      <div class="comparison-table-card">
-        <table class="comparison-table">
-          <thead>
-            <tr>
-              <th>Feature & Security Guarantee</th>
-              <th class="col-highlight">Secure Backup</th>
-              <th>Standard Google Drive / Dropbox</th>
-              <th>Legacy Backup Tools</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>Zero-Knowledge Client Encryption</strong></td>
-              <td class="col-highlight"><span class="check-yes">&check; Yes (AES-256-GCM)</span></td>
-              <td><span class="check-no">&cross; No (Provider holds keys)</span></td>
-              <td><span class="check-warn">&sim; Optional / Complex</span></td>
-            </tr>
-            <tr>
-              <td><strong>Memory-Hard Key Derivation</strong></td>
-              <td class="col-highlight"><span class="check-yes">&check; Argon2id (19 MiB RAM)</span></td>
-              <td><span class="check-no">&cross; None (Web login tokens)</span></td>
-              <td><span class="check-warn">&sim; PBKDF2 (Vulnerable to GPU)</span></td>
-            </tr>
-            <tr>
-              <td><strong>Local-First / 100% Offline Capable</strong></td>
-              <td class="col-highlight"><span class="check-yes">&check; Yes (Zero internet needed)</span></td>
-              <td><span class="check-no">&cross; No (Cloud dependent)</span></td>
-              <td><span class="check-yes">&check; Yes</span></td>
-            </tr>
-            <tr>
-              <td><strong>Disaster Recovery Manifest Sync</strong></td>
-              <td class="col-highlight"><span class="check-yes">&check; 1-Click Cloud Discovery</span></td>
-              <td><span class="check-warn">&sim; Manual file downloads</span></td>
-              <td><span class="check-no">&cross; No cloud catalog</span></td>
-            </tr>
-            <tr>
-              <td><strong>Cloud Provider Inspection Immunity</strong></td>
-              <td class="col-highlight"><span class="check-yes">&check; Total (Opaque binary chunks)</span></td>
-              <td><span class="check-no">&cross; Files scanned by provider AI</span></td>
-              <td><span class="check-warn">&sim; Depends on setup</span></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-<!-- Downloads Hub -->
-    <section id="downloads" class="section-block">
-      <div class="section-header">
-        <h2>Download Secure Backup</h2>
-        <p>Linux version is fully stable and verified. Windows and macOS versions are currently in active development.</p>
-      </div>
-
-      <div class="downloads-grid">
-        <div class="download-card reveal-on-scroll" style="border-color: #3b82f6; position: relative;">
-          <div style="position: absolute; top: -11px; right: 16px; background: #2563eb; color: #fff; font-size: 11px; font-weight: 700; padding: 2px 10px; border-radius: 9999px; letter-spacing: 0.5px;">STABLE &bull; RECOMMENDED</div>
-          <div class="os-icon">🐧</div>
-          <h3>Linux</h3>
-          <p>Production-ready Debian package and portable AppImage (Verified 100% working).</p>
-          <div class="download-buttons">
-            <a href="https://github.com/abdulwalidal/secure-backup/releases" id="btn-dl-appimage" class="btn-download">.AppImage (64-bit)</a>
-            <a href="https://github.com/abdulwalidal/secure-backup/releases" id="btn-dl-deb" class="btn-download btn-download-alt">.deb Package</a>
-          </div>
-          <div class="cli-command-box" title="Click to copy quickrun command">
-            <span class="cli-prefix">$</span>
-            <code id="cli-cmd-text">chmod +x secure-backup_*.AppImage &amp;&amp; ./secure-backup_*.AppImage</code>
-            <button class="cli-copy-btn" id="btn-copy-cli" aria-label="Copy CLI command">
-              <svg class="icon-copy" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-              </svg>
-              <span class="copy-tooltip">Copy</span>
-            </button>
-          </div>
+    <section class="problem">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>Backups fail when you need them most</h2>
+          <p class="lead">People rarely test their backups, and the common tools each leave a gap.</p>
         </div>
-
-        <div class="download-card reveal-on-scroll" style="position: relative;">
-          <div style="position: absolute; top: -11px; right: 16px; background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4); font-size: 11px; font-weight: 700; padding: 2px 10px; border-radius: 9999px; letter-spacing: 0.5px;">IN DEVELOPMENT</div>
-          <div class="os-icon">🪟</div>
-          <h3>Windows</h3>
-          <p>Currently in active development. Early preview builds will be available soon.</p>
-          <div class="download-buttons">
-            <span class="btn-download btn-disabled" title="Windows builds are currently in active testing">Coming Soon (Preview)</span>
-            <a href="https://github.com/abdulwalidal/secure-backup#manual-build" class="btn-download btn-download-alt" target="_blank" rel="noopener">Build Instructions</a>
-          </div>
-        </div>
-
-        <div class="download-card reveal-on-scroll">
-          <div class="os-icon">🍎</div>
-          <h3>macOS</h3>
-          <p>Apple Silicon & Intel build in preparation.</p>
-          <div class="download-buttons">
-            <span class="btn-download btn-disabled" title="macOS notarized binary coming soon in next release">Coming Soon</span>
-            <a href="https://github.com/abdulwalidal/secure-backup#manual-build" class="btn-download btn-download-alt" target="_blank" rel="noopener">Build from Source</a>
-          </div>
+        <div class="grid grid-3">
+          <div class="card reveal"><p class="quote">“It said the backup succeeded, but the restore failed.”</p><p class="answer"><strong>Secure Backup:</strong> every file is authenticated and its SHA-256 checked before it is written. Tampered or corrupted data is rejected, never silently restored.</p></div>
+          <div class="card reveal"><p class="quote">“I don’t want Google reading my files.”</p><p class="answer"><strong>Secure Backup:</strong> folders are encrypted on your machine first. The cloud only stores ciphertext with random file names.</p></div>
+          <div class="card reveal"><p class="quote">“Restic and Borg are great, but I’m not a terminal person.”</p><p class="answer"><strong>Secure Backup:</strong> a clean desktop app: choose a folder, set a passphrase, click once. Restoring is just as simple.</p></div>
         </div>
       </div>
     </section>
 
-    <!-- FAQ Section -->
-    <section id="faq" class="section-block">
-      <div class="section-header">
-        <h2>Frequently Asked Questions</h2>
-        <p>Common questions about cryptography, cloud storage, and backup restoration.</p>
+    <section id="features" class="section-alt">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>Everything a backup needs. Nothing it doesn’t.</h2>
+          <p class="lead">Strong, standard cryptography and a careful restore engine, wrapped in an app anyone can use.</p>
+        </div>
+        <div class="grid grid-3">
+          <div class="card reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><h3>Encrypted on your computer</h3><p>AES-256-GCM with an Argon2id-derived key. Files stream through in 1 MiB chunks, so even huge files use little memory.</p></div>
+          <div class="card reveal"><div class="icon green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>Verified, tamper-proof restores</h3><p>Each chunk is authenticated and each file’s SHA-256 is checked. Swapped, truncated or downgraded backups are refused.</p></div>
+          <div class="card reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg></div><h3>Private Google Drive copy</h3><p>Snapshots go to a dedicated vault folder. The app can only see files it created, and large files upload with resumable transfers.</p></div>
+          <div class="card reveal"><div class="icon green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M8 16H3v5"/></svg></div><h3>Recover on a new computer</h3><p>Each snapshot carries its own encrypted manifest. Reconnect Google Drive, rebuild the catalog and restore. There is no database to repair.</p></div>
+          <div class="card reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z"/></svg></div><h3>Smart exclusions</h3><p>Skips <code>node_modules</code>, <code>.git</code>, build folders and OS clutter by default. Add globs like <code>*.log</code> or <code>docs/*.tmp</code>.</p></div>
+          <div class="card reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg></div><h3>Native and lightweight</h3><p>A Rust core in a Tauri 2 shell: small download, low memory use, no background services or telemetry.</p></div>
+        </div>
       </div>
+    </section>
 
-      <div class="faq-list reveal-on-scroll">
-        <details class="faq-item">
-          <summary>Can Google or cloud providers see my unencrypted files?</summary>
-          <p>No. All files and snapshot manifests are encrypted on your local computer before any data leaves your machine. Google Drive only stores opaque AES-256-GCM ciphertext chunks. Google cannot inspect the filenames, directory structure, or file contents.</p>
-        </details>
+    <section id="tour">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>A quick tour</h2>
+          <p class="lead">Four screens. No jargon.</p>
+        </div>
+        <div class="tabs" role="tablist" aria-label="App screens"><button class="tab" role="tab" id="tab-0" aria-controls="panel-0" aria-selected="true" tabindex="0">Back up</button><button class="tab" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="false" tabindex="-1">History</button><button class="tab" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" tabindex="-1">Restore</button><button class="tab" role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false" tabindex="-1">Settings</button></div>
+        <div class="tab-panel active" role="tabpanel" id="panel-0" aria-labelledby="tab-0">
+          <div><h3>Pick a folder, keep it private</h3><ul><li>Choose any folder and see its real size before you start</li><li>Skip junk with built-in rules and your own patterns like <code>*.log</code></li><li>Generate a strong passphrase in one click</li><li>Encrypted snapshots upload to Google Drive automatically</li></ul></div>
+          <div class="shot"><img src="/images/dashboard.png" alt="Dashboard: choosing a folder, exclusions and passphrase" width="2880" height="1800" loading="lazy"></div>
+        </div><div class="tab-panel" role="tabpanel" id="panel-1" aria-labelledby="tab-1">
+          <div><h3>Every snapshot, at a glance</h3><ul><li>Search and filter encrypted and plaintext snapshots</li><li>See which snapshots have an off-site copy</li><li>Sync, inspect, restore or delete with one click</li></ul></div>
+          <div class="shot"><img src="/images/history.png" alt="Backup history list with cloud badges" width="2880" height="1800" loading="lazy"></div>
+        </div><div class="tab-panel" role="tabpanel" id="panel-2" aria-labelledby="tab-2">
+          <div><h3>Get your files back, safely</h3><ul><li>Restore from this computer or straight from Google Drive</li><li>Test your passphrase before you start</li><li>Choose Skip, Keep Both or Overwrite for existing files</li><li>Every file is verified before it is written</li></ul></div>
+          <div class="shot"><img src="/images/restore.png" alt="Restore screen with source, destination and collision policy" width="2880" height="1800" loading="lazy"></div>
+        </div><div class="tab-panel" role="tabpanel" id="panel-3" aria-labelledby="tab-3">
+          <div><h3>Your cloud, your rules</h3><ul><li>Connect Google Drive with Google's own sign-in page</li><li>Rebuild your snapshot list on a new computer</li><li>Optionally use your own Google OAuth client</li></ul></div>
+          <div class="shot"><img src="/images/settings.png" alt="Settings with Google Drive connection" width="2880" height="1800" loading="lazy"></div>
+        </div>
+      </div>
+    </section>
 
-        <details class="faq-item">
-          <summary>What happens if I forget my backup passphrase?</summary>
-          <p>Because Secure Backup adheres strictly to zero-knowledge cryptography, there is no back door, reset link, or recovery key stored anywhere. If you lose your passphrase, the ciphertext cannot be decrypted. We recommend saving your passphrase in a reliable password manager.</p>
-        </details>
+    <section id="how-it-works" class="section-alt">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>How it works</h2>
+          <p class="lead">From folder to encrypted, verified, off-site snapshot.</p>
+        </div>
+        <div class="grid grid-4 steps">
+          <div class="card step reveal"><h3>Scan</h3><p>The folder is scanned with your exclusions. Unreadable files are listed, never silently dropped.</p></div>
+          <div class="card step reveal"><h3>Encrypt</h3><p>Your passphrase becomes a key via Argon2id. Each file is encrypted under its own subkey and hashed in the same pass.</p></div>
+          <div class="card step reveal"><h3>Store &amp; sync</h3><p>Snapshots land in a private local vault, and an encrypted copy uploads to Google Drive. The manifest goes last, so a half-finished upload is never treated as complete.</p></div>
+          <div class="card step reveal"><h3>Verify on restore</h3><p>Every chunk is authenticated and every file hash-checked before it is moved into place.</p></div>
+        </div>
+      </div>
+    </section>
 
-        <details class="faq-item">
-          <summary>Does Secure Backup require an internet connection?</summary>
-          <p>No. Creating encrypted local backups, testing passphrases, and restoring from local storage works 100% offline. An internet connection is only needed when you choose to synchronize snapshots to your Google Drive account.</p>
-        </details>
+    <section id="security">
+      <div class="container split">
+        <div class="reveal">
+          <span class="eyebrow">Security</span>
+          <h2 style="margin-top:16px">Built so the cloud never has to be trusted</h2>
+          <ul class="checklist">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><span><strong>Standard, audited primitives:</strong> AES-256-GCM, Argon2id (19 MiB, 2 passes), SHA-256, with no custom cryptography.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><span><strong>Authenticated streaming format:</strong> chunk order, truncation and the file header are all protected.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><span><strong>Downgrade protection:</strong> an encrypted snapshot whose manifest was swapped for a plaintext one is refused.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><span><strong>Safe restores:</strong> path-traversal checks, temporary files, and your files are never overwritten without asking.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><span><strong>Least-privilege Google access:</strong> <code>drive.file</code> scope only; sign-in uses Google’s own page with PKCE.</span></li>
+          </ul>
+          <p style="margin-top:22px"><a class="btn btn-secondary" href="/security">Read the security model</a></p>
+        </div>
+        <div class="panel reveal">
+          <h3>What Google Drive can and cannot see</h3>
+          <dl class="kv" style="margin-top:18px">
+            <dt>File contents</dt><dd class="yes">Hidden (encrypted)</dd>
+            <dt>File &amp; folder names</dt><dd class="yes">Hidden (random names)</dd>
+            <dt>Passphrase &amp; keys</dt><dd class="yes">Never uploaded</dd>
+            <dt>Snapshot manifest</dt><dd class="yes">Encrypted</dd>
+            <dt>Number &amp; size of files</dt><dd class="part">Visible</dd>
+            <dt>Upload times</dt><dd class="part">Visible</dd>
+            <dt>Your Google account</dt><dd class="part">Visible</dd>
+          </dl>
+          <div class="callout" style="margin-bottom:0"><strong>Early software:</strong> not yet independently audited. Keep a second backup of anything irreplaceable.</div>
+        </div>
+      </div>
+    </section>
 
-        <details class="faq-item">
-          <summary>What if my computer crashes or hard drive dies?</summary>
-          <p>Install Secure Backup on any new machine, link your Google Drive vault, and click "Discover Cloud Snapshots". The application downloads the encrypted manifests and reconstructs your snapshot ledger, allowing you to restore all files.</p>
-        </details>
+    <section class="section-alt">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>How it compares</h2>
+          <p class="lead">An honest look, including what isn’t built yet.</p>
+        </div>
+        <div class="table-wrap reveal">
+          <table>
+            <thead><tr><th scope="col"></th><th scope="col" class="highlight-col">Secure Backup</th><th scope="col">Folder sync<br><span class="muted" style="font-weight:400">Google Drive, Dropbox</span></th><th scope="col">CLI backup tools<br><span class="muted" style="font-weight:400">restic, Borg</span></th></tr></thead>
+            <tbody>
+              <tr><td>Encrypted before upload</td><td class="highlight-col yes">Yes</td><td class="no">No</td><td class="yes">Yes</td></tr>
+              <tr><td>Point-and-click desktop app</td><td class="highlight-col yes">Yes</td><td class="yes">Yes</td><td class="part">Third-party GUIs</td></tr>
+              <tr><td>Restored files verified</td><td class="highlight-col yes">Every file</td><td class="no">No</td><td class="yes">Yes</td></tr>
+              <tr><td>Restore on a new computer from the cloud</td><td class="highlight-col yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+              <tr><td>Keeps old versions (snapshots)</td><td class="highlight-col yes">Yes</td><td class="part">Limited history</td><td class="yes">Yes</td></tr>
+              <tr><td>Incremental / deduplicated</td><td class="highlight-col part">Planned</td><td class="part">n/a</td><td class="yes">Yes</td></tr>
+              <tr><td>Scheduled backups</td><td class="highlight-col part">Planned</td><td class="yes">Continuous</td><td class="part">Via cron / tasks</td></tr>
+              <tr><td>Independent security audit</td><td class="highlight-col no">Not yet</td><td class="yes">Vendor-run</td><td class="part">Varies</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="whats-new">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">What’s new</span>
+          <h2 style="margin-top:16px">A big reliability &amp; security update</h2>
+          <p class="lead">A full QA pass fixed 22 issues, from Google sign-in to how large files are handled.</p>
+        </div>
+        <div class="grid grid-3">
+          <div class="card reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg></div><h3>Google sign-in that just works</h3><p>Fixed the “Access denied” error people saw after downloading the app. Advanced users can also bring their own Google client.</p></div>
+          <div class="card reveal"><div class="icon green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg></div><h3>Reliable cloud sync</h3><p>Snapshots with more than 100 files, same-named files, large files and long uploads now sync and restore correctly.</p></div>
+          <div class="card reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>Safer restores</h3><p>Restore from Google Drive in the app, Keep Both / Skip / Overwrite, and protection against tampered manifests.</p></div>
+        </div>
+        <p style="text-align:center;margin-top:28px"><a class="btn btn-secondary" href="/changelog">See every change</a></p>
+      </div>
+    </section>
+
+    <section id="download" class="section-alt">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>Download Secure Backup</h2>
+          <p class="lead">Free forever. Pick your platform, or <a href="/guide#build" style="text-decoration:underline">build it from source</a>.</p>
+        </div>
+        <div class="grid grid-3">
+          <div class="card dl-card reveal" data-os="linux">
+            <div class="os"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2c-2.2 0-3.5 1.9-3.5 4.4 0 1.6-.6 2.9-1.6 4.4C5.6 12.6 4.5 14.6 4.5 17c0 1 .3 1.9.9 2.6-.6.4-.9.9-.9 1.4 0 .8 1.2 1 3 1h9c1.8 0 3-.2 3-1 0-.5-.3-1-.9-1.4.6-.7.9-1.6.9-2.6 0-2.4-1.1-4.4-2.4-6.2-1-1.5-1.6-2.8-1.6-4.4C15.5 3.9 14.2 2 12 2z"/><circle cx="10.3" cy="7" r=".6"/><circle cx="13.7" cy="7" r=".6"/></svg><h3>Linux</h3><span class="badge green">Supported</span></div>
+            <p>Ubuntu 22.04+, Debian 12+, Fedora 38+ and most modern x86_64 distributions.</p>
+            <div class="actions">
+              <a class="btn btn-primary" id="dl-appimage" href="https://github.com/abdulwalidal/secure-backup/releases/latest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>AppImage</a>
+              <a class="btn btn-secondary" id="dl-deb" href="https://github.com/abdulwalidal/secure-backup/releases/latest">.deb package</a>
+            </div>
+          </div>
+          <div class="card dl-card reveal" data-os="windows">
+            <div class="os"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5 10.5 4.4v7.1H3zM12 4.2 21 3v8.5h-9zM3 12.5h7.5v7.1L3 18.5zM12 12.5h9V21l-9-1.2z"/></svg><h3>Windows</h3><span class="badge green">Supported</span></div>
+            <p>Windows 10 (1803+) and Windows 11, x64. Uses the built-in WebView2 runtime.</p>
+            <div class="actions">
+              <a class="btn btn-primary" id="dl-msi" href="https://github.com/abdulwalidal/secure-backup/releases/latest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>Installer (.msi)</a>
+              <a class="btn btn-secondary" id="dl-exe" href="https://github.com/abdulwalidal/secure-backup/releases/latest">Setup (.exe)</a>
+            </div>
+          </div>
+          <div class="card dl-card reveal" data-os="macos">
+            <div class="os"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.4 12.6c0-2.5 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.8-1.7 0-3.2 1-4.1 2.5-1.7 3-.4 7.4 1.3 9.8.8 1.2 1.8 2.5 3 2.5 1.2-.1 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.3-.9-2.2-4z"/><path d="M14.3 4.9c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4z"/></svg><h3>macOS</h3><span class="badge amber">Preview</span></div>
+            <p>macOS 11+. Builds are produced but not yet tested on real hardware.</p>
+            <div class="actions">
+              <a class="btn btn-secondary" id="dl-dmg" href="https://github.com/abdulwalidal/secure-backup/releases/latest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>Disk image (.dmg)</a>
+              <a class="btn btn-secondary" href="/guide#build">Build from source</a>
+            </div>
+          </div>
+        </div>
+        <p class="release-line" id="release-line">Installers are published on the <a href="https://github.com/abdulwalidal/secure-backup/releases">GitHub releases page</a>.</p>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container">
+        <div class="section-head reveal"><h2>Questions</h2></div>
+        <div class="faq"><details class="reveal"><summary>Can Google see my files?</summary><p>Not for encrypted snapshots. Files are encrypted on your computer before upload and stored under random names like <code>3f9c…e1.enc</code>. Google can see how many files there are, their sizes and when they were uploaded, but not their names, folder structure or contents.</p></details><details class="reveal"><summary>What happens if I forget my passphrase?</summary><p>Your encrypted backups cannot be recovered. There is no server, master key or reset link, by design. Use the built-in generator and store the passphrase in a password manager.</p></details><details class="reveal"><summary>My computer died. How do I get my files back?</summary><p>Install Secure Backup on the new computer, connect the same Google account in Settings, click <strong>Rebuild Catalog</strong>, then restore from <strong>Google Drive</strong> with your passphrase. Each snapshot carries its own encrypted manifest, so there is no database to repair first.</p></details><details class="reveal"><summary>Does it replace my other backups?</summary><p>Not yet. Secure Backup is in early development and has not had an independent security audit. Keep another independent copy of anything important; the 3-2-1 rule still applies.</p></details><details class="reveal"><summary>Why did Google show an "unverified app" or "access denied" page?</summary><p>That happens when an OAuth client is still in Google's <em>Testing</em> mode. Official builds use a published client. If you built the app yourself, follow the <a href="https://github.com/abdulwalidal/secure-backup/blob/main/docs/GOOGLE_OAUTH_SETUP.md">Google Drive setup guide</a>.</p></details><details class="reveal"><summary>Is it really free?</summary><p>Yes. Secure Backup is MIT-licensed open source with no account, subscription, telemetry or ads. Your backups go only to your own disk and your own Google Drive.</p></details></div>
+      </div>
+    </section>
+
+    <section style="padding-top:0">
+      <div class="container">
+        <div class="cta-band reveal">
+          <h2>Protect your files in five minutes</h2>
+          <p class="lead">Install, pick a folder, set a passphrase. Your first encrypted, verified snapshot is one click away.</p>
+          <div class="hero-cta" style="margin-top:0">
+            <a class="btn btn-primary" href="#download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>Download free</a>
+            <a class="btn btn-secondary" href="/guide">Read the guide</a>
+          </div>
+        </div>
       </div>
     </section>
   </main>
-
-  <!-- Footer -->
-  <footer>
-    <div class="container footer-content">
-      <span>Secure Backup &copy; 2026. Made by <a href="https://github.com/abdulwalidal" target="_blank" rel="noopener noreferrer" style="color: var(--text-main); font-weight: 600; text-decoration: underline;">AW Studios</a>. Released under the MIT License.</span>
-      <div class="footer-links">
-        <a href="privacy.html">Privacy Policy</a>
-        <a href="terms.html">Terms of Service</a>
-        <a href="https://github.com/abdulwalidal/secure-backup">Source Code</a>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="about">
+          <a class="brand" href="/"><img src="/icons/logo.svg" alt="" width="28" height="28">Secure Backup</a>
+          <p>Free, open-source, client-side encrypted backups with verified restores and an optional Google Drive copy.</p>
+        </div>
+        <div>
+          <h4>Product</h4>
+          <a href="/#features">Features</a>
+          <a href="/#download">Download</a>
+          <a href="/changelog">What's new</a>
+          <a href="https://github.com/abdulwalidal/secure-backup/blob/main/ROADMAP.md">Roadmap</a>
+        </div>
+        <div>
+          <h4>Docs</h4>
+          <a href="/guide">User guide</a>
+          <a href="/security">Security model</a>
+          <a href="https://github.com/abdulwalidal/secure-backup/blob/main/docs/HOW_IT_WORKS.md">How it works</a>
+          <a href="https://github.com/abdulwalidal/secure-backup/blob/main/docs/GOOGLE_OAUTH_SETUP.md">Google Drive setup</a>
+        </div>
+        <div>
+          <h4>Project</h4>
+          <a href="https://github.com/abdulwalidal/secure-backup">Source code</a>
+          <a href="https://github.com/abdulwalidal/secure-backup/issues/new/choose">Report a bug</a>
+          <a href="/privacy">Privacy policy</a>
+          <a href="/terms">Terms of service</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> AW Studios · Released under the <a href="https://github.com/abdulwalidal/secure-backup/blob/main/LICENSE">MIT License</a></span>
+        <span>Not affiliated with Google. Google Drive is a trademark of Google LLC.</span>
       </div>
     </div>
   </footer>
-
-  <script>
-    // Theme toggle (Dark / Light mode)
-    (function initTheme() {
-      const toggle = document.getElementById("theme-toggle");
-      const sun = document.getElementById("sun-icon");
-      const moon = document.getElementById("moon-icon");
-      const saved = localStorage.getItem("theme");
-      const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-      let theme = saved || (prefersDark ? "dark" : "dark");
-
-      const applyTheme = (t) => {
-        if (t === "light") {
-          document.documentElement.setAttribute("data-theme", "light");
-          if (sun) sun.style.display = "block";
-          if (moon) moon.style.display = "none";
-        } else {
-          document.documentElement.removeAttribute("data-theme");
-          if (sun) sun.style.display = "none";
-          if (moon) moon.style.display = "block";
-        }
-        localStorage.setItem("theme", t);
-      };
-
-      applyTheme(theme);
-      toggle?.addEventListener("click", () => {
-        theme = (theme === "light") ? "dark" : "light";
-        applyTheme(theme);
-      });
-    })();
-
-    // Mobile navigation drawer toggle
-    (function initMobileNav() {
-      const btn = document.getElementById("mobile-menu-btn");
-      const nav = document.querySelector(".nav-links");
-      btn?.addEventListener("click", () => {
-        nav?.classList.toggle("mobile-open");
-      });
-      nav?.querySelectorAll("a").forEach((link) => {
-        link.addEventListener("click", () => {
-          nav?.classList.remove("mobile-open");
-        });
-      });
-    })();
-
-    // Client-side OS detection for dynamic Hero download CTA
-    (function detectClientOS() {
-      const ua = navigator.userAgent || "";
-      const label = document.getElementById("hero-download-label");
-      const btn = document.getElementById("hero-download-btn");
-      if (!label || !btn) return;
-
-      if (/Macintosh|Mac OS X/i.test(ua)) {
-        label.textContent = "macOS Build (Coming Soon)";
-        btn.href = "#downloads";
-      } else if (/Windows|Win32|Win64/i.test(ua)) {
-        label.textContent = "Windows (In Development) • View Linux";
-        btn.href = "#downloads";
-      } else {
-        label.textContent = "Download for Linux (Stable & Verified)";
-        btn.href = "#downloads";
-      }
-    })();
-
-    // Dynamic GitHub Releases API client
-    (async function fetchLatestRelease() {
-      try {
-        const res = await fetch("https://api.github.com/repos/abdulwalidal/secure-backup/releases/latest");
-        if (!res.ok) return;
-        const data = await res.json();
-        const tag = data.tag_name || "v0.1.0";
-        const badge = document.querySelector(".version-badge span:last-child");
-        if (badge) badge.textContent = `${tag} Latest Release • Built with Rust & Tauri 2`;
-
-        const assets = data.assets || [];
-        assets.forEach((asset) => {
-          const name = asset.name.toLowerCase();
-          const url = asset.browser_download_url;
-          if (name.endsWith(".appimage")) {
-            const el = document.getElementById("btn-dl-appimage");
-            if (el) el.href = url;
-            const heroBtn = document.getElementById("hero-download-btn");
-            if (heroBtn && /Linux/i.test(navigator.userAgent)) heroBtn.href = url;
-          } else if (name.endsWith(".deb")) {
-            const el = document.getElementById("btn-dl-deb");
-            if (el) el.href = url;
-          } else if (name.endsWith(".msi")) {
-            const el = document.getElementById("btn-dl-msi");
-            if (el) el.href = url;
-            const heroBtn = document.getElementById("hero-download-btn");
-            if (heroBtn && /Win/i.test(navigator.userAgent)) heroBtn.href = url;
-          } else if (name.endsWith(".exe")) {
-            const el = document.getElementById("btn-dl-exe");
-            if (el) el.href = url;
-          } else if (name.includes("aarch64") && name.endsWith(".dmg")) {
-            const el = document.getElementById("btn-dl-dmg-arm");
-            if (el) el.href = url;
-            const heroBtn = document.getElementById("hero-download-btn");
-            if (heroBtn && /Mac/i.test(navigator.userAgent)) heroBtn.href = url;
-          } else if (name.endsWith(".dmg")) {
-            const el = document.getElementById("btn-dl-dmg-intel");
-            if (el) el.href = url;
-          }
-        });
-      } catch (e) {
-        // Fallback to static GitHub Releases page on network error
-      }
-    })();
-
-    // Scroll reveal with IntersectionObserver
-    (function initScrollReveal() {
-      if (!("IntersectionObserver" in window)) {
-        document.querySelectorAll(".reveal-on-scroll").forEach(el => el.classList.add("is-visible"));
-        return;
-      }
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            observer.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.1, rootMargin: "0px 0px -40px 0px" });
-
-      document.querySelectorAll(".reveal-on-scroll").forEach(el => observer.observe(el));
-    })();
-  </script>
-
-
-  <!-- Floating Back to Top Button -->
-  <button id="back-to-top-btn" class="back-to-top-btn" aria-label="Scroll back to top">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-      <polyline points="18 15 12 9 6 15"></polyline>
-    </svg>
-  </button>
-
 </body>
 </html>
