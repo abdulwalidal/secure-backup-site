@@ -80,17 +80,17 @@
     if (heroLabel) heroLabel.textContent = "Download for " + osNames[os];
   }
 
-  // Tauri file names: _amd64.deb / _arm64.deb, x86_64.rpm / aarch64.rpm,
-  // _amd64.AppImage / _aarch64.AppImage, _x64-setup.exe, _x64_en-US.msi, _universal.dmg
+  // Release files are named Secure-Backup-<version>-<os>-<arch>.<ext>
+  // (older Tauri default names are still recognised as a fallback).
   var matchers = {
-    "dl-deb": /(amd64|x86_64)\.deb$/i,
-    "dl-deb-arm": /(arm64|aarch64)\.deb$/i,
-    "dl-rpm": /x86_64\.rpm$/i,
-    "dl-rpm-arm": /aarch64\.rpm$/i,
-    "dl-appimage": /(amd64|x86_64)\.appimage$/i,
-    "dl-appimage-arm": /(arm64|aarch64)\.appimage$/i,
-    "dl-exe": /x64-setup\.exe$/i,
-    "dl-msi": /x64.*\.msi$/i,
+    "dl-deb": /linux-x64\.deb$|(amd64|x86_64)\.deb$/i,
+    "dl-deb-arm": /linux-arm64\.deb$|(arm64|aarch64)\.deb$/i,
+    "dl-rpm": /linux-x64\.rpm$|x86_64\.rpm$/i,
+    "dl-rpm-arm": /linux-arm64\.rpm$|aarch64\.rpm$/i,
+    "dl-appimage": /linux-x64\.appimage$|(amd64|x86_64)\.appimage$/i,
+    "dl-appimage-arm": /linux-arm64\.appimage$|(arm64|aarch64)\.appimage$/i,
+    "dl-exe": /windows-x64-setup\.exe$|x64-setup\.exe$/i,
+    "dl-msi": /windows-x64\.msi$|x64.*\.msi$/i,
     "dl-dmg": /\.dmg$/i
   };
   var primaryFor = { linux: "dl-appimage", windows: "dl-exe", macos: "dl-dmg" };

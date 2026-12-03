@@ -44,16 +44,20 @@
 <p>Download the installer for your system from the <a href="/#download">download section</a> or the <a href="https://github.com/abdulwalidal/secure-backup/releases">GitHub releases page</a>.</p>
 <h3>Linux</h3>
 <ul>
-  <li><strong>AppImage:</strong> make it executable with <code>chmod +x Secure-Backup_*.AppImage</code>, then double-click it or run it from a terminal.</li>
-  <li><strong>Debian / Ubuntu:</strong> <code>sudo apt install ./secure-backup_*_amd64.deb</code></li>
+  <li><strong>Ubuntu / Debian / Mint:</strong> <code>sudo apt install ./Secure-Backup-*-linux-x64.deb</code></li>
+  <li><strong>Fedora / openSUSE:</strong> <code>sudo dnf install ./Secure-Backup-*-linux-x64.rpm</code></li>
+  <li><strong>Any distribution:</strong> make the AppImage executable with <code>chmod +x Secure-Backup-*-linux-x64.AppImage</code>, then double-click it.</li>
+  <li><strong>ARM64</strong> (Raspberry Pi 4/5, ARM laptops): use the files ending in <code>-linux-arm64</code>.</li>
 </ul>
 <h3>Windows</h3>
 <ul>
-  <li>Run the <code>.msi</code> installer (or the <code>-setup.exe</code>). WebView2 is already part of Windows 10 (1803+) and 11.</li>
+  <li>Run <code>Secure-Backup-*-windows-x64-setup.exe</code>. (The <code>.msi</code> is for IT departments and managed installs.) WebView2 is already part of Windows 10 (1803+) and 11.</li>
   <li>If Windows SmartScreen says it “protected your PC”, click <strong>More info → Run anyway</strong>. This appears for new apps that aren’t code-signed yet.</li>
 </ul>
 <h3>macOS (preview)</h3>
-<p>Open the <code>.dmg</code> and drag Secure Backup into Applications. macOS builds have not been tested on real hardware yet.</p>
+<p>Open <code>Secure-Backup-*-macos-universal.dmg</code> and drag Secure Backup into Applications. It runs on both Intel and Apple Silicon Macs. macOS builds have not been tested on real hardware yet.</p>
+<h3>Verify your download (optional)</h3>
+<p>Each release includes <code>SHA256SUMS.txt</code>. On Linux or macOS run <code>sha256sum -c SHA256SUMS.txt --ignore-missing</code> in the download folder; on Windows compare the output of <code>certutil -hashfile &lt;file&gt; SHA256</code>.</p>
 
 <h2 id="first-backup">Your first backup</h2>
 <ol>
