@@ -40,15 +40,15 @@
       <div class="container">
         <span class="eyebrow"><span class="dot"></span>Free &amp; open source · Linux and Windows</span>
         <h1>Encrypted backups you can <span class="gradient-text">actually restore</span></h1>
-        <p class="lead">Secure Backup encrypts your folders on your own computer, keeps verified snapshots, and stores an encrypted off-site copy in your Google Drive. Every restore is checked file by file before anything is written.</p>
+        <p class="lead">Secure Backup encrypts your folders on your own computer, keeps verified backups, and stores an encrypted off-site copy in your Google Drive. Every restore is checked file by file before anything is written.</p>
         <div class="hero-cta">
           <a class="btn btn-primary" id="hero-download" href="#download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg><span id="hero-download-label">Download free</span></a>
           <a class="btn btn-secondary" href="https://github.com/abdulwalidal/secure-backup" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>View source</a>
         </div>
-        <p class="hero-note">No account · No subscription · Your passphrase never leaves your computer</p>
+        <p class="hero-note">No account · No subscription · Your password never leaves your computer</p>
         <div class="hero-shot reveal">
           <div class="window-bar"><span></span><span></span><span></span><em>Secure Backup</em></div>
-          <img src="/securebackup/images/dashboard.png" alt="Secure Backup dashboard: a folder selected for an encrypted snapshot with exclusion filters and Google Drive sync" width="2880" height="1800" fetchpriority="high">
+          <img src="/securebackup/images/dashboard.png" alt="Secure Backup: a folder selected for an encrypted backup, with files to skip and Google Drive upload" width="2880" height="1800" fetchpriority="high">
         </div>
       </div>
     </section>
@@ -66,7 +66,7 @@
         <div class="grid grid-3">
           <div class="card reveal"><p class="quote">“It said the backup succeeded, but the restore failed.”</p><p class="answer"><strong>Secure Backup:</strong> every file is authenticated and its SHA-256 checked before it is written. Tampered or corrupted data is rejected, never silently restored.</p></div>
           <div class="card reveal"><p class="quote">“I don’t want Google reading my files.”</p><p class="answer"><strong>Secure Backup:</strong> folders are encrypted on your machine first. The cloud only stores ciphertext with random file names.</p></div>
-          <div class="card reveal"><p class="quote">“Restic and Borg are great, but I’m not a terminal person.”</p><p class="answer"><strong>Secure Backup:</strong> a clean desktop app: choose a folder, set a passphrase, click once. Restoring is just as simple.</p></div>
+          <div class="card reveal"><p class="quote">“Restic and Borg are great, but I’m not a terminal person.”</p><p class="answer"><strong>Secure Backup:</strong> a clean desktop app: choose a folder, set a password, click once. Restoring is just as simple.</p></div>
         </div>
       </div>
     </section>
@@ -80,9 +80,9 @@
         <div class="grid grid-3">
           <div class="card reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><h3>Encrypted on your computer</h3><p>AES-256-GCM with an Argon2id-derived key. Files stream through in 1 MiB chunks, so even huge files use little memory.</p></div>
           <div class="card reveal"><div class="icon green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>Verified, tamper-proof restores</h3><p>Each chunk is authenticated and each file’s SHA-256 is checked. Swapped, truncated or downgraded backups are refused.</p></div>
-          <div class="card reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg></div><h3>Private Google Drive copy</h3><p>Snapshots go to a dedicated vault folder. The app can only see files it created, and large files upload with resumable transfers.</p></div>
-          <div class="card reveal"><div class="icon green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M8 16H3v5"/></svg></div><h3>Recover on a new computer</h3><p>Each snapshot carries its own encrypted manifest. Reconnect Google Drive, rebuild the catalog and restore. There is no database to repair.</p></div>
-          <div class="card reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z"/></svg></div><h3>Smart exclusions</h3><p>Skips <code>node_modules</code>, <code>.git</code>, build folders and OS clutter by default. Add globs like <code>*.log</code> or <code>docs/*.tmp</code>.</p></div>
+          <div class="card reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg></div><h3>Private Google Drive copy</h3><p>One click to connect. Encrypted backups upload to a dedicated vault folder with a live progress bar, and your sign-in stays in your system keychain.</p></div>
+          <div class="card reveal"><div class="icon green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M8 16H3v5"/></svg></div><h3>Get back exactly what you need</h3><p>Restore everything, or search a backup and tick just the files you lost. They go back where they came from, and nothing is overwritten unless you say so.</p></div>
+          <div class="card reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z"/></svg></div><h3>Skips the clutter</h3><p>Leaves out <code>node_modules</code>, <code>.git</code>, caches and OS clutter by default, shown as chips you can remove. Add your own, like <code>*.log</code>.</p></div>
           <div class="card reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg></div><h3>Native and lightweight</h3><p>A Rust core in a Tauri 2 shell: small download, low memory use, no background services or telemetry.</p></div>
         </div>
       </div>
@@ -92,20 +92,20 @@
       <div class="container">
         <div class="section-head reveal">
           <h2>A quick tour</h2>
-          <p class="lead">Four screens. No jargon.</p>
+          <p class="lead">Four screens. Plain words.</p>
         </div>
-        <div class="tabs" role="tablist" aria-label="App screens"><button class="tab" role="tab" id="tab-0" aria-controls="panel-0" aria-selected="true" tabindex="0">Back up</button><button class="tab" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="false" tabindex="-1">History</button><button class="tab" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" tabindex="-1">Restore</button><button class="tab" role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false" tabindex="-1">Settings</button></div>
+        <div class="tabs" role="tablist" aria-label="App screens"><button class="tab" role="tab" id="tab-0" aria-controls="panel-0" aria-selected="true" tabindex="0">Back up</button><button class="tab" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="false" tabindex="-1">Backups</button><button class="tab" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" tabindex="-1">Restore</button><button class="tab" role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false" tabindex="-1">Settings</button></div>
         <div class="tab-panel active" role="tabpanel" id="panel-0" aria-labelledby="tab-0">
-          <div><h3>Pick a folder, keep it private</h3><ul><li>Choose any folder and see its real size before you start</li><li>Skip junk with built-in rules and your own patterns like <code>*.log</code></li><li>Generate a strong passphrase in one click</li><li>Encrypted snapshots upload to Google Drive automatically</li></ul></div>
-          <div class="shot"><img src="/securebackup/images/dashboard.png" alt="Dashboard: choosing a folder, exclusions and passphrase" width="2880" height="1800" loading="lazy"></div>
+          <div><h3>Pick a folder, keep it private</h3><ul><li>Choose a folder and see exactly how much will be backed up</li><li>A clear warning that a forgotten password can’t be recovered</li><li>Create a strong password in one click</li><li>Live progress, then an automatic encrypted upload to Google Drive</li></ul></div>
+          <div class="shot"><img src="/securebackup/images/dashboard.png" alt="Back up screen: folder, files to skip, password and Google Drive upload" width="2880" height="1800" loading="lazy"></div>
         </div><div class="tab-panel" role="tabpanel" id="panel-1" aria-labelledby="tab-1">
-          <div><h3>Every snapshot, at a glance</h3><ul><li>Search and filter encrypted and plaintext snapshots</li><li>See which snapshots have an off-site copy</li><li>Sync, inspect, restore or delete with one click</li></ul></div>
-          <div class="shot"><img src="/securebackup/images/history.png" alt="Backup history list with cloud badges" width="2880" height="1800" loading="lazy"></div>
+          <div><h3>Every backup, at a glance</h3><ul><li>See which backups are encrypted and which are in Google Drive</li><li>The header tells you when you last backed up</li><li>Upload, view files, restore or delete with one click</li></ul></div>
+          <div class="shot"><img src="/securebackup/images/history.png" alt="Backups list with encrypted and Google Drive badges" width="2880" height="1800" loading="lazy"></div>
         </div><div class="tab-panel" role="tabpanel" id="panel-2" aria-labelledby="tab-2">
-          <div><h3>Get your files back, safely</h3><ul><li>Restore from this computer or straight from Google Drive</li><li>Test your passphrase before you start</li><li>Choose Skip, Keep Both or Overwrite for existing files</li><li>Every file is verified before it is written</li></ul></div>
-          <div class="shot"><img src="/securebackup/images/restore.png" alt="Restore screen with source, destination and collision policy" width="2880" height="1800" loading="lazy"></div>
+          <div><h3>Get your files back, safely</h3><ul><li>Backups on this computer and in Google Drive, in one list</li><li>Restore everything, or tick just the files you need</li><li>Back to the original folder, keeping your existing files by default</li><li>Every file is verified before it is written</li></ul></div>
+          <div class="shot"><img src="/securebackup/images/restore.png" alt="Restore screen choosing individual files from a backup" width="2880" height="1800" loading="lazy"></div>
         </div><div class="tab-panel" role="tabpanel" id="panel-3" aria-labelledby="tab-3">
-          <div><h3>Your cloud, your rules</h3><ul><li>Connect Google Drive with Google's own sign-in page</li><li>Rebuild your snapshot list on a new computer</li><li>Optionally use your own Google OAuth client</li></ul></div>
+          <div><h3>Your cloud, your rules</h3><ul><li>Connect Google Drive with Google's own sign-in page</li><li>Find your backups again on a new computer</li><li>Sign-in kept in your system keychain, never in a plain file</li></ul></div>
           <div class="shot"><img src="/securebackup/images/settings.png" alt="Settings with Google Drive connection" width="2880" height="1800" loading="lazy"></div>
         </div>
       </div>
@@ -115,12 +115,12 @@
       <div class="container">
         <div class="section-head reveal">
           <h2>How it works</h2>
-          <p class="lead">From folder to encrypted, verified, off-site snapshot.</p>
+          <p class="lead">From folder to encrypted, verified, off-site backup.</p>
         </div>
         <div class="grid grid-4 steps">
           <div class="card step reveal"><h3>Scan</h3><p>The folder is scanned with your exclusions. Unreadable files are listed, never silently dropped.</p></div>
-          <div class="card step reveal"><h3>Encrypt</h3><p>Your passphrase becomes a key via Argon2id. Each file is encrypted under its own subkey and hashed in the same pass.</p></div>
-          <div class="card step reveal"><h3>Store &amp; sync</h3><p>Snapshots land in a private local vault, and an encrypted copy uploads to Google Drive. The manifest goes last, so a half-finished upload is never treated as complete.</p></div>
+          <div class="card step reveal"><h3>Encrypt</h3><p>Your password becomes a key via Argon2id. Each file is encrypted under its own subkey and hashed in the same pass.</p></div>
+          <div class="card step reveal"><h3>Store &amp; sync</h3><p>Backups land in a private local vault, and an encrypted copy uploads to Google Drive. The manifest goes last, so a half-finished upload is never treated as complete.</p></div>
           <div class="card step reveal"><h3>Verify on restore</h3><p>Every chunk is authenticated and every file hash-checked before it is moved into place.</p></div>
         </div>
       </div>
@@ -134,7 +134,7 @@
           <ul class="checklist">
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><span><strong>Standard, audited primitives:</strong> AES-256-GCM, Argon2id (19 MiB, 2 passes), SHA-256, with no custom cryptography.</span></li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><span><strong>Authenticated streaming format:</strong> chunk order, truncation and the file header are all protected.</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><span><strong>Downgrade protection:</strong> an encrypted snapshot whose manifest was swapped for a plaintext one is refused.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><span><strong>Downgrade protection:</strong> an encrypted backup whose manifest was swapped for a plaintext one is refused.</span></li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><span><strong>Safe restores:</strong> path-traversal checks, temporary files, and your files are never overwritten without asking.</span></li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><span><strong>Least-privilege Google access:</strong> <code>drive.file</code> scope only; sign-in uses Google’s own page with PKCE.</span></li>
           </ul>
@@ -145,8 +145,8 @@
           <dl class="kv" style="margin-top:18px">
             <dt>File contents</dt><dd class="yes">Hidden (encrypted)</dd>
             <dt>File &amp; folder names</dt><dd class="yes">Hidden (random names)</dd>
-            <dt>Passphrase &amp; keys</dt><dd class="yes">Never uploaded</dd>
-            <dt>Snapshot manifest</dt><dd class="yes">Encrypted</dd>
+            <dt>Password &amp; keys</dt><dd class="yes">Never uploaded</dd>
+            <dt>Backup manifest (file list)</dt><dd class="yes">Encrypted</dd>
             <dt>Number &amp; size of files</dt><dd class="part">Visible</dd>
             <dt>Upload times</dt><dd class="part">Visible</dd>
             <dt>Your Google account</dt><dd class="part">Visible</dd>
@@ -170,7 +170,7 @@
               <tr><td>Point-and-click desktop app</td><td class="highlight-col yes">Yes</td><td class="yes">Yes</td><td class="part">Third-party GUIs</td></tr>
               <tr><td>Restored files verified</td><td class="highlight-col yes">Every file</td><td class="no">No</td><td class="yes">Yes</td></tr>
               <tr><td>Restore on a new computer from the cloud</td><td class="highlight-col yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
-              <tr><td>Keeps old versions (snapshots)</td><td class="highlight-col yes">Yes</td><td class="part">Limited history</td><td class="yes">Yes</td></tr>
+              <tr><td>Keeps old versions</td><td class="highlight-col yes">Yes</td><td class="part">Limited history</td><td class="yes">Yes</td></tr>
               <tr><td>Incremental / deduplicated</td><td class="highlight-col part">Planned</td><td class="part">n/a</td><td class="yes">Yes</td></tr>
               <tr><td>Scheduled backups</td><td class="highlight-col part">Planned</td><td class="yes">Continuous</td><td class="part">Via cron / tasks</td></tr>
               <tr><td>Independent security audit</td><td class="highlight-col no">Not yet</td><td class="yes">Vendor-run</td><td class="part">Varies</td></tr>
@@ -184,13 +184,13 @@
       <div class="container">
         <div class="section-head reveal">
           <span class="eyebrow">What’s new</span>
-          <h2 style="margin-top:16px">A big reliability &amp; security update</h2>
-          <p class="lead">A full QA pass fixed 22 issues, from Google sign-in to how large files are handled.</p>
+          <h2 style="margin-top:16px">Simpler, and easier to trust</h2>
+          <p class="lead">A redesign for everyday people, on top of a full QA pass that fixed 22 issues.</p>
         </div>
         <div class="grid grid-3">
-          <div class="card reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg></div><h3>Google sign-in that just works</h3><p>Fixed the “Access denied” error people saw after downloading the app. Advanced users can also bring their own Google client.</p></div>
-          <div class="card reveal"><div class="icon green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg></div><h3>Reliable cloud sync</h3><p>Snapshots with more than 100 files, same-named files, large files and long uploads now sync and restore correctly.</p></div>
-          <div class="card reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>Safer restores</h3><p>Restore from Google Drive in the app, Keep Both / Skip / Overwrite, and protection against tampered manifests.</p></div>
+          <div class="card reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg></div><h3>One-click Google Drive</h3><p>Connect from the Back up screen, watch uploads progress live, and your sign-in stays in your system keychain.</p></div>
+          <div class="card reveal"><div class="icon green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div><h3>Restore just one file</h3><p>Search a backup, tick what you lost, and put it back where it came from. Drive backups appear automatically.</p></div>
+          <div class="card reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div><h3>Plain words, clear progress</h3><p>No more “snapshots” or “ciphers”. A progress bar while you back up, and a reminder when your last backup gets old.</p></div>
         </div>
         <p style="text-align:center;margin-top:28px"><a class="btn btn-secondary" href="/securebackup/changelog">See every change</a></p>
       </div>
@@ -238,7 +238,7 @@
     <section id="faq">
       <div class="container">
         <div class="section-head reveal"><h2>Questions</h2></div>
-        <div class="faq"><details class="reveal"><summary>Can Google see my files?</summary><p>Not for encrypted snapshots. Files are encrypted on your computer before upload and stored under random names like <code>3f9c…e1.enc</code>. Google can see how many files there are, their sizes and when they were uploaded, but not their names, folder structure or contents.</p></details><details class="reveal"><summary>What happens if I forget my passphrase?</summary><p>Your encrypted backups cannot be recovered. There is no server, master key or reset link, by design. Use the built-in generator and store the passphrase in a password manager.</p></details><details class="reveal"><summary>My computer died. How do I get my files back?</summary><p>Install Secure Backup on the new computer, connect the same Google account in Settings, click <strong>Rebuild Catalog</strong>, then restore from <strong>Google Drive</strong> with your passphrase. Each snapshot carries its own encrypted manifest, so there is no database to repair first.</p></details><details class="reveal"><summary>Does it replace my other backups?</summary><p>Not yet. Secure Backup is in early development and has not had an independent security audit. Keep another independent copy of anything important; the 3-2-1 rule still applies.</p></details><details class="reveal"><summary>Why did Google show an "unverified app" or "access denied" page?</summary><p>That happens when an OAuth client is still in Google's <em>Testing</em> mode. Official builds use a published client. If you built the app yourself, follow the <a href="https://github.com/abdulwalidal/secure-backup/blob/main/docs/GOOGLE_OAUTH_SETUP.md">Google Drive setup guide</a>.</p></details><details class="reveal"><summary>Is it really free?</summary><p>Yes. Secure Backup is MIT-licensed open source with no account, subscription, telemetry or ads. Your backups go only to your own disk and your own Google Drive.</p></details></div>
+        <div class="faq"><details class="reveal"><summary>Can Google see my files?</summary><p>Not for encrypted backups. Files are encrypted on your computer before upload and stored under random names like <code>3f9c…e1.enc</code>. Google can see how many files there are, their sizes and when they were uploaded, but not their names, folder structure or contents.</p></details><details class="reveal"><summary>What happens if I forget my password?</summary><p>Your encrypted backups cannot be recovered. There is no server, master key or reset link, by design. That’s why the app asks you to confirm you’ve saved it. Use <strong>Create one for me</strong> and keep it in a password manager.</p></details><details class="reveal"><summary>My computer died. How do I get my files back?</summary><p>Install Secure Backup on the new computer and connect the same Google account. Your Drive backups appear on the <strong>Restore</strong> screen automatically. Pick one, enter its password and restore. Each backup carries its own encrypted manifest, so there is no database to repair first.</p></details><details class="reveal"><summary>Does it replace my other backups?</summary><p>Not yet. Secure Backup is in early development and has not had an independent security audit. Keep another independent copy of anything important; the 3-2-1 rule still applies.</p></details><details class="reveal"><summary>Why did Google show an "unverified app" or "access denied" page?</summary><p>That happens when an OAuth client is still in Google's <em>Testing</em> mode. Official builds use a published client. If you built the app yourself, follow the <a href="https://github.com/abdulwalidal/secure-backup/blob/main/docs/GOOGLE_OAUTH_SETUP.md">Google Drive setup guide</a>.</p></details><details class="reveal"><summary>Is it really free?</summary><p>Yes. Secure Backup is MIT-licensed open source with no account, subscription, telemetry or ads. Your backups go only to your own disk and your own Google Drive.</p></details></div>
       </div>
     </section>
 
@@ -246,7 +246,7 @@
       <div class="container">
         <div class="cta-band reveal">
           <h2>Protect your files in five minutes</h2>
-          <p class="lead">Install, pick a folder, set a passphrase. Your first encrypted, verified snapshot is one click away.</p>
+          <p class="lead">Install, pick a folder, set a password. Your first encrypted, verified backup is one click away.</p>
           <div class="hero-cta" style="margin-top:0">
             <a class="btn btn-primary" href="#download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>Download free</a>
             <a class="btn btn-secondary" href="/securebackup/guide">Read the guide</a>

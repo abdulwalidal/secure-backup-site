@@ -37,7 +37,7 @@
   <main id="main">
     <div class="page-hero"><div class="container"><h1>User guide</h1><p class="lead">Everything you need to back up, sync and restore with Secure Backup.</p></div></div>
     <div class="container doc">
-      <nav class="toc" aria-label="On this page"><p>On this page</p><a href="#install">Install</a><a href="#first-backup">Your first backup</a><a href="#exclusions">Choosing what to back up</a><a href="#google-drive">Connect Google Drive</a><a href="#restore">Restore files</a><a href="#new-computer">Recover on a new computer</a><a href="#passphrase">Passphrase tips</a><a href="#data">Where data is stored</a><a href="#troubleshooting">Troubleshooting</a><a href="#build">Build from source</a></nav>
+      <nav class="toc" aria-label="On this page"><p>On this page</p><a href="#install">Install</a><a href="#first-backup">Your first backup</a><a href="#exclusions">Files to skip</a><a href="#google-drive">Connect Google Drive</a><a href="#restore">Restore files</a><a href="#new-computer">Recover on a new computer</a><a href="#passphrase">Password tips</a><a href="#data">Where data is stored</a><a href="#troubleshooting">Troubleshooting</a><a href="#build">Build from source</a></nav>
       <article class="prose">
 
 <h2 id="install">Install</h2>
@@ -61,54 +61,59 @@
 
 <h2 id="first-backup">Your first backup</h2>
 <ol>
-  <li>Open the <strong>Dashboard</strong> and click <strong>Browse Folder</strong>. The card shows how many files and how much data will be backed up.</li>
-  <li>Keep <strong>AES-256 GCM</strong> switched on. Type a passphrase, or click <strong>Generate</strong> for a strong random one, and confirm it.</li>
-  <li>Click <strong>Create Snapshot</strong>. When it finishes you’ll see the snapshot ID and any files that couldn’t be read.</li>
+  <li>Open <strong>Back up</strong> and click <strong>Choose folder</strong>. The card shows how many files and how much data will be backed up.</li>
+  <li>Keep <strong>Encrypt this backup</strong> switched on. Type a password twice, or click <strong>Create one for me</strong> for a strong random one.</li>
+  <li>Save the password in a password manager, then tick <strong>I've saved this password somewhere safe</strong>.</li>
+  <li>Click <strong>Back up now</strong>. A progress bar shows how many files are done. When it finishes, you'll see the number of files, the size, and any files that couldn't be read.</li>
 </ol>
-<div class="callout"><strong>Write your passphrase down or save it in a password manager.</strong> Nobody, including the developers, can recover an encrypted backup without it.</div>
+<div class="callout"><strong>If you forget your password, nobody (not even the developers) can recover an encrypted backup.</strong> That's why the app asks you to confirm you've saved it.</div>
+<p>The header always shows <strong>Last backup: …</strong>. It turns amber when your last backup is more than 7 days old.</p>
 
-<h2 id="exclusions">Choosing what to back up</h2>
-<p><strong>Default rules</strong> skip <code>.git</code>, <code>node_modules</code>, <code>target</code>, <code>.cache</code>, <code>.venv</code>, <code>__pycache__</code>, <code>.DS_Store</code> and <code>Thumbs.db</code>. Add your own with the preset chips or <strong>Custom patterns</strong>:</p>
+<h2 id="exclusions">Files to skip</h2>
+<p>Click <strong>Files to skip → Edit</strong>. Common clutter is skipped by default and shown as chips: <code>.git</code>, <code>node_modules</code>, <code>target</code>, <code>.cache</code>, <code>.venv</code>, <code>__pycache__</code>, <code>.DS_Store</code> and <code>Thumbs.db</code>.</p>
 <ul>
-  <li>A name like <code>dist</code> or <code>*.log</code> matches at any depth.</li>
-  <li>A pattern with a slash like <code>docs/*.tmp</code> matches paths relative to the chosen folder.</li>
+  <li>Click <strong>×</strong> on a chip to back it up after all.</li>
+  <li>Type a name or pattern and press <strong>Add</strong>. A name like <code>videos</code> or <code>*.log</code> matches at any depth; a pattern with a slash like <code>docs/*.tmp</code> matches paths inside the chosen folder.</li>
+  <li>One-click suggestions add <code>dist</code>, <code>build</code>, <code>*.tmp</code> and <code>*.log</code>.</li>
 </ul>
-<p>The file count and size on the Dashboard update as you change the rules, so you know exactly what will be saved. Secure Backup never backs up its own vault.</p>
+<p>The file count and size update as you change the list, so what you see is exactly what gets saved. Secure Backup never backs up its own vault.</p>
 
 <h2 id="google-drive">Connect Google Drive</h2>
 <ol>
-  <li>Go to <strong>Settings</strong> and click <strong>Authenticate Google Drive</strong>. Your browser opens Google’s own sign-in page, so the app never sees your Google password.</li>
+  <li>Click <strong>Connect Google Drive</strong>. It's right on the Back up screen, and also in <strong>Settings</strong>. Your browser opens Google's own sign-in page, so the app never sees your Google password.</li>
   <li>Allow access. Secure Backup asks only to manage <em>the files it creates</em> (<code>drive.file</code>) and to see your email address.</li>
-  <li>Return to the app. New <strong>encrypted</strong> backups now upload automatically to a <em>Secure Backup Vault</em> folder. You can also click <strong>Sync Cloud</strong> on any snapshot in <strong>Backup History</strong>.</li>
+  <li>Return to the app. The header now shows your Google account. With <strong>Also upload to Google Drive</strong> on, every <strong>encrypted</strong> backup is uploaded to a <em>Secure Backup Vault</em> folder right after it finishes, with a live progress bar. Up to 4 files upload at once.</li>
 </ol>
-<p>Unencrypted snapshots are never uploaded automatically; a manual upload asks for confirmation first.</p>
+<p>You can also upload any older backup from <strong>Backups → Upload to Drive</strong>. Unencrypted backups are never uploaded automatically; uploading one by hand asks for confirmation first.</p>
+<p>Your Google sign-in is kept in your computer's own keychain (Windows Credential Manager, macOS Keychain, or GNOME Keyring / KWallet on Linux), not in a plain file.</p>
 
 <h2 id="restore">Restore files</h2>
 <ol>
-  <li>Open <strong>Restore</strong> and pick a snapshot. Choose <strong>This Computer</strong> or <strong>Google Drive</strong> as the source.</li>
-  <li>Choose a destination folder and what to do with files that already exist:
+  <li>Open <strong>Restore</strong> and pick a backup from the list. Backups stored only in Google Drive appear here automatically when Drive is connected. Each card shows whether it's on <strong>This computer</strong>, in <strong>Drive</strong>, or both.</li>
+  <li>Choose <strong>What to restore</strong>: <strong>Everything</strong>, or <strong>Choose files…</strong> to search the backup and tick just the files you need. Only the ticked files are restored (and downloaded, for Drive backups).</li>
+  <li>Choose <strong>where the files should go</strong>. It starts as the folder the backup came from; click <strong>Change</strong> to pick another one. Then choose what happens if a file already exists:
     <ul>
-      <li><strong>Skip</strong> (default): keep your existing files.</li>
-      <li><strong>Keep Both</strong>: restore next to them as <code>name (restored 1).ext</code>.</li>
-      <li><strong>Overwrite</strong>: replace them (you’ll be asked to confirm).</li>
+      <li><strong>Keep my files</strong> (default): existing files are left alone.</li>
+      <li><strong>Keep both</strong>: restore next to them as <code>name (restored 1).ext</code>.</li>
+      <li><strong>Replace</strong>: overwrite them (you'll be asked to confirm).</li>
     </ul>
   </li>
-  <li>Enter your passphrase, click <strong>Test Passphrase Integrity</strong>, then <strong>Execute Restore</strong>.</li>
+  <li>Enter the backup's password and click <strong>Restore files</strong>. A wrong password is reported straight away, before anything is written.</li>
 </ol>
-<p>Every file is decrypted and checked against its SHA-256 before it’s written. The results list shows each file as restored, skipped or failed, with the reason.</p>
+<p>Every file is decrypted and checked against its original fingerprint (SHA-256) before it's saved. The results list shows each file as restored, kept or failed, with the reason.</p>
 
 <h2 id="new-computer">Recover on a new computer</h2>
 <ol>
-  <li>Install Secure Backup and connect the <strong>same Google account</strong> in Settings.</li>
-  <li>Click <strong>Rebuild Catalog</strong> (or <strong>Scan Google Drive</strong> on the Restore screen).</li>
-  <li>Select a snapshot, choose <strong>Google Drive</strong> as the source, enter your passphrase and restore.</li>
+  <li>Install Secure Backup and click <strong>Connect Google Drive</strong> with the <strong>same Google account</strong>.</li>
+  <li>Open <strong>Restore</strong>: your Drive backups are listed automatically. (To add them to the <strong>Backups</strong> list too, use <strong>Settings → Find my backups on Google Drive</strong>.)</li>
+  <li>Select a backup, choose a folder, enter its password and click <strong>Restore files</strong>.</li>
 </ol>
 
-<h2 id="passphrase">Passphrase tips</h2>
+<h2 id="passphrase">Password tips</h2>
 <ul>
-  <li>Use the generator (192 bits of randomness) or at least five random words.</li>
-  <li>You can use a different passphrase for each snapshot, but you must remember each one.</li>
-  <li>Test your passphrase on an old snapshot from time to time: a backup is only as good as your ability to unlock it.</li>
+  <li>Use <strong>Create one for me</strong> (192 bits of randomness) or at least five random words, and keep it in a password manager.</li>
+  <li>You can use a different password for each backup, but you must keep each one.</li>
+  <li>Try restoring one file from an old backup now and then: a backup is only as good as your ability to unlock it.</li>
 </ul>
 
 <h2 id="data">Where data is stored</h2>
@@ -116,6 +121,7 @@
   <thead><tr><th></th><th>Linux</th><th>Windows</th></tr></thead>
   <tbody>
     <tr><td>Snapshots</td><td><code>~/.local/share/secure-backup/backups</code></td><td><code>%LOCALAPPDATA%\secure-backup\backups</code></td></tr>
+    <tr><td>Google sign-in</td><td colspan="2">Your system keychain (GNOME Keyring / KWallet on Linux, Credential Manager on Windows, Keychain on macOS). Without one, the app database.</td></tr>
     <tr><td>Catalog &amp; settings</td><td><code>~/.local/share/secure-backup/backup.db</code></td><td><code>%APPDATA%\secure-backup\backup.db</code></td></tr>
     <tr><td>Google Drive</td><td colspan="2"><em>Secure Backup Vault</em> folder in your Drive</td></tr>
   </tbody>
@@ -123,11 +129,13 @@
 
 <h2 id="troubleshooting">Troubleshooting</h2>
 <h3>Google says “Access denied” or “This app isn’t verified”</h3>
-<p>Official builds use a published Google client. If you built the app yourself, create your own client and follow the <a href="https://github.com/abdulwalidal/secure-backup/blob/main/docs/GOOGLE_OAUTH_SETUP.md">Google Drive setup guide</a>, or paste it under <strong>Settings → Advanced</strong>.</p>
+<p>Official builds use a published Google client. If you built the app yourself, create your own client and follow the <a href="https://github.com/abdulwalidal/secure-backup/blob/main/docs/GOOGLE_OAUTH_SETUP.md">Google Drive setup guide</a>, or paste it under <strong>Settings → Advanced (for developers)</strong>.</p>
 <h3>“Uploaded X of Y files; N failed”</h3>
-<p>Some files couldn’t be uploaded (usually a network drop). The snapshot isn’t marked as synced; click <strong>Sync Cloud</strong> again to continue from where it stopped.</p>
-<h3>“SHA-256 integrity mismatch” or “Decryption failed”</h3>
-<p>Either the passphrase is wrong, or that copy of the file is damaged or was modified. Nothing is written for that file. Try restoring the same snapshot from the other source (local or Google Drive).</p>
+<p>Some files couldn’t be uploaded (usually a network drop). The backup isn’t marked as uploaded; click <strong>Try again</strong> (or <strong>Backups → Upload again</strong>) to continue from where it stopped.</p>
+<h3>“Wrong password”</h3>
+<p>The password doesn’t match the one used for this backup. Nothing was written. Check your password manager; each backup can have its own password.</p>
+<h3>“SHA-256 integrity mismatch”</h3>
+<p>That copy of the file is damaged or was modified. Nothing is written for that file. If the backup exists in both places, switch <strong>Restore from</strong> to the other one (this computer or Google Drive) and try again.</p>
 
 <h2 id="build">Build from source</h2>
 <p>You need Rust (stable), Node.js 20+ and your platform’s webview toolkit:</p>
