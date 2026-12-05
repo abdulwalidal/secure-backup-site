@@ -35,7 +35,7 @@
     </div>
   </header>
   <main id="main">
-    <div class="page-hero"><div class="container"><h1>Privacy policy</h1><p class="lead">Secure Backup runs on your computer. We don’t collect your data.</p><p class="updated">Last updated: December 3, 2026</p></div></div>
+    <div class="page-hero"><div class="container"><h1>Privacy policy</h1><p class="lead">Secure Backup runs on your computer. We don’t collect your data.</p><p class="updated">Last updated: December 5, 2026</p></div></div>
     <div class="container doc">
       <nav class="toc" aria-label="On this page"><p>On this page</p><a href="#overview">Overview</a><a href="#data">Data we access</a><a href="#google">Google user data</a><a href="#limited-use">Limited Use</a><a href="#control">Your control</a><a href="#contact">Contact</a></nav>
       <article class="prose">
@@ -47,8 +47,9 @@
 <p>The authors of Secure Backup never receive your files or personal data. On your own computer the app processes:</p>
 <ul>
   <li><strong>Files you choose to back up.</strong> They are read locally and, when encryption is on, encrypted with AES-256-GCM before they are stored or uploaded.</li>
-  <li><strong>Your passphrase.</strong> It is used in memory to derive keys with Argon2id. It is never written to disk, logged or sent anywhere.</li>
-  <li><strong>A local catalog.</strong> Snapshot history, file paths, sizes, SHA-256 hashes, sync status and Google sign-in tokens are stored in a local SQLite file (for example <code>~/.local/share/secure-backup/backup.db</code>) readable only by your user account on Linux and macOS.</li>
+  <li><strong>Your backup password.</strong> It is used in memory to derive keys with Argon2id. It is never written to disk, logged or sent anywhere.</li>
+  <li><strong>A local catalog.</strong> Backup history, file paths, sizes, SHA-256 hashes and upload status are stored in a local SQLite file (for example <code>~/.local/share/secure-backup/backup.db</code>) readable only by your user account on Linux and macOS.</li>
+  <li><strong>Google sign-in tokens.</strong> Stored in your operating system’s credential store (Windows Credential Manager, macOS Keychain, or GNOME Keyring / KWallet on Linux). Only if your system has none are they kept in the local catalog instead.</li>
 </ul>
 
 <h2 id="google">3. Google user data and Google Drive</h2>
@@ -58,8 +59,8 @@
   <li><strong>Scopes requested:</strong> <code>https://www.googleapis.com/auth/drive.file</code>, <code>openid</code> and <code>email</code>.</li>
   <li><strong>Scope limits:</strong> <code>drive.file</code> only lets the app see and manage files and folders it created (the <em>Secure Backup Vault</em> folder). It cannot see any of your other Drive files.</li>
   <li><strong>Email address:</strong> used only to show which account is connected.</li>
-  <li><strong>Tokens</strong> are stored only in your local catalog and are sent only to Google.</li>
-  <li><strong>Uploaded data:</strong> for encrypted snapshots, only ciphertext with random file names and an encrypted manifest. If you choose to upload an unencrypted snapshot (after a confirmation), its files and manifest are stored as-is.</li>
+  <li><strong>Tokens</strong> are stored only on your computer (in its credential store) and are sent only to Google.</li>
+  <li><strong>Uploaded data:</strong> for encrypted backups, only ciphertext with random file names and an encrypted manifest. If you choose to upload an unencrypted backup (after a confirmation), its files and manifest are stored as-is.</li>
 </ul>
 
 <h2 id="limited-use">4. Google API Services User Data Policy</h2>
@@ -74,7 +75,7 @@
 <ul>
   <li><strong>Disconnect</strong> Google Drive in <strong>Settings</strong>: this deletes the stored tokens from your computer.</li>
   <li><strong>Revoke access</strong> at any time from your <a href="https://myaccount.google.com/permissions">Google Account permissions</a> page.</li>
-  <li><strong>Delete cloud backups</strong> by deleting the <em>Secure Backup Vault</em> folder (or individual snapshot folders) in Google Drive.</li>
+  <li><strong>Delete cloud backups</strong> by deleting the <em>Secure Backup Vault</em> folder (or individual backup folders) in Google Drive.</li>
   <li><strong>Delete local backups</strong> from <strong>Backup History</strong>, or by removing the app’s data folder.</li>
 </ul>
 
