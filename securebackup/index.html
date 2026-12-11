@@ -37,19 +37,22 @@
   <main id="main">
 
     <section class="hero">
-      <div class="container">
-        <span class="eyebrow"><span class="dot"></span>Free &amp; open source · Linux and Windows</span>
-        <h1>Encrypted backups you can <span class="gradient-text">actually restore</span></h1>
-        <p class="lead">Secure Backup encrypts your folders on your own computer, keeps verified backups, and stores an encrypted off-site copy in your Google Drive. Every restore is checked file by file before anything is written.</p>
-        <div class="hero-cta">
-          <a class="btn btn-primary" id="hero-download" href="#download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg><span id="hero-download-label">Download free</span></a>
-          <a class="btn btn-secondary" href="https://github.com/abdulwalidal/secure-backup" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>View source</a>
+      <div class="container vault-intro">
+        <div class="vault-copy">
+          <p class="kicker">Open-source desktop backup</p>
+          <h1>Your files,<br><em>ready to restore.</em></h1>
+          <p class="lead">Encrypt a folder on your computer. Keep a second copy in your Google Drive. When you need a file back, Secure Backup checks it before restoring it.</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" id="hero-download" href="/securebackup/guide#build"><span id="hero-download-label">Build from source</span></a>
+            <a class="btn btn-secondary" href="#tour">Explore the app</a>
+          </div>
+          <p class="hero-note">Linux &amp; Windows · No subscription</p>
         </div>
-        <p class="hero-note">No account · No subscription · Your password never leaves your computer</p>
-        <div class="hero-shot reveal">
-          <div class="window-bar"><span></span><span></span><span></span><em>Secure Backup</em></div>
-          <img src="/securebackup/images/dashboard.png" alt="Secure Backup: a folder selected for an encrypted backup, with files to skip and Google Drive upload" width="2880" height="1800" fetchpriority="high">
-        </div>
+        <figure class="archive-preview">
+          <div class="folder-tab">Local vault</div>
+          <div class="archive-frame"><img src="/securebackup/images/dashboard.png" srcset="/securebackup/images/dashboard-preview.webp 1280w, /securebackup/images/dashboard.png 2880w" sizes="(max-width: 800px) 90vw, 680px" alt="The backup dashboard with folder selection, exclusions, encryption and Drive upload options" width="2880" height="1800" fetchpriority="high"></div>
+          <figcaption><span>Desktop app / Back up</span><a href="/securebackup/images/dashboard.png">View full size</a></figcaption>
+        </figure>
       </div>
     </section>
 
@@ -57,24 +60,19 @@
       <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>AES-256-GCM</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Argon2id</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Verified restores</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Rust core</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Tauri 2 desktop app</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>MIT licensed</li>
     </ul></div></div>
 
-    <section class="problem">
-      <div class="container">
-        <div class="section-head reveal">
-          <h2>Backups fail when you need them most</h2>
-          <p class="lead">People rarely test their backups, and the common tools each leave a gap.</p>
-        </div>
-        <div class="grid grid-3">
-          <div class="card reveal"><p class="quote">“It said the backup succeeded, but the restore failed.”</p><p class="answer"><strong>Secure Backup:</strong> every file is authenticated and its SHA-256 checked before it is written. Tampered or corrupted data is rejected, never silently restored.</p></div>
-          <div class="card reveal"><p class="quote">“I don’t want Google reading my files.”</p><p class="answer"><strong>Secure Backup:</strong> folders are encrypted on your machine first. The cloud only stores ciphertext with random file names.</p></div>
-          <div class="card reveal"><p class="quote">“Restic and Borg are great, but I’m not a terminal person.”</p><p class="answer"><strong>Secure Backup:</strong> a clean desktop app: choose a folder, set a password, click once. Restoring is just as simple.</p></div>
-        </div>
-      </div>
+    <section class="workflow container" aria-labelledby="workflow-title">
+      <h2 id="workflow-title">From folder to recovery.</h2>
+      <ol>
+        <li><h3>Choose a folder</h3><p>Include the files you care about. Leave caches, build output and other clutter behind.</p></li>
+        <li><h3>Encrypt your copy</h3><p>Set a password on your device. If you connect Drive, only the encrypted backup is uploaded.</p></li>
+        <li><h3>Restore and verify</h3><p>Pick a file or an entire backup. Each file is checked against its saved hash before the restore completes.</p></li>
+      </ol>
     </section>
 
     <section id="features" class="section-alt">
       <div class="container">
         <div class="section-head reveal">
-          <h2>Everything a backup needs. Nothing it doesn’t.</h2>
+          <h2>Inside the backup engine.</h2>
           <p class="lead">Strong, standard cryptography and a careful restore engine, wrapped in an app anyone can use.</p>
         </div>
         <div class="grid grid-3">
@@ -92,21 +90,21 @@
       <div class="container">
         <div class="section-head reveal">
           <h2>A quick tour</h2>
-          <p class="lead">Four screens. Plain words.</p>
+          <p class="lead">Explore the desktop app, from choosing a folder to restoring a file.</p>
         </div>
         <div class="tabs" role="tablist" aria-label="App screens"><button class="tab" role="tab" id="tab-0" aria-controls="panel-0" aria-selected="true" tabindex="0">Back up</button><button class="tab" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="false" tabindex="-1">Backups</button><button class="tab" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" tabindex="-1">Restore</button><button class="tab" role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false" tabindex="-1">Settings</button></div>
         <div class="tab-panel active" role="tabpanel" id="panel-0" aria-labelledby="tab-0">
           <div><h3>Pick a folder, keep it private</h3><ul><li>Choose a folder and see exactly how much will be backed up</li><li>A clear warning that a forgotten password can’t be recovered</li><li>Create a strong password in one click</li><li>Live progress, then an automatic encrypted upload to Google Drive</li></ul></div>
-          <div class="shot"><img src="/securebackup/images/dashboard.png" alt="Back up screen: folder, files to skip, password and Google Drive upload" width="2880" height="1800" loading="lazy"></div>
+          <div class="shot"><img src="/securebackup/images/dashboard.png" srcset="/securebackup/images/dashboard-preview.webp 1280w, /securebackup/images/dashboard.png 2880w" sizes="(max-width: 800px) 90vw, 680px" alt="Back up screen: folder, files to skip, password and Google Drive upload" width="2880" height="1800" loading="lazy"></div>
         </div><div class="tab-panel" role="tabpanel" id="panel-1" aria-labelledby="tab-1">
           <div><h3>Every backup, at a glance</h3><ul><li>See which backups are encrypted and which are in Google Drive</li><li>The header tells you when you last backed up</li><li>Upload, view files, restore or delete with one click</li></ul></div>
-          <div class="shot"><img src="/securebackup/images/history.png" alt="Backups list with encrypted and Google Drive badges" width="2880" height="1800" loading="lazy"></div>
+          <div class="shot"><img src="/securebackup/images/history.png" srcset="/securebackup/images/history-preview.webp 1280w, /securebackup/images/history.png 2880w" sizes="(max-width: 800px) 90vw, 680px" alt="Backups list with encrypted and Google Drive badges" width="2880" height="1800" loading="lazy"></div>
         </div><div class="tab-panel" role="tabpanel" id="panel-2" aria-labelledby="tab-2">
           <div><h3>Get your files back, safely</h3><ul><li>Backups on this computer and in Google Drive, in one list</li><li>Restore everything, or tick just the files you need</li><li>Back to the original folder, keeping your existing files by default</li><li>Every file is verified before it is written</li></ul></div>
-          <div class="shot"><img src="/securebackup/images/restore.png" alt="Restore screen choosing individual files from a backup" width="2880" height="1800" loading="lazy"></div>
+          <div class="shot"><img src="/securebackup/images/restore.png" srcset="/securebackup/images/restore-preview.webp 1280w, /securebackup/images/restore.png 2880w" sizes="(max-width: 800px) 90vw, 680px" alt="Restore screen choosing individual files from a backup" width="2880" height="1800" loading="lazy"></div>
         </div><div class="tab-panel" role="tabpanel" id="panel-3" aria-labelledby="tab-3">
           <div><h3>Your cloud, your rules</h3><ul><li>Connect Google Drive with Google's own sign-in page</li><li>Find your backups again on a new computer</li><li>Sign-in kept in your system keychain, never in a plain file</li></ul></div>
-          <div class="shot"><img src="/securebackup/images/settings.png" alt="Settings with Google Drive connection" width="2880" height="1800" loading="lazy"></div>
+          <div class="shot"><img src="/securebackup/images/settings.png" srcset="/securebackup/images/settings-preview.webp 1280w, /securebackup/images/settings.png 2880w" sizes="(max-width: 800px) 90vw, 680px" alt="Settings with Google Drive connection" width="2880" height="1800" loading="lazy"></div>
         </div>
       </div>
     </section>
@@ -199,38 +197,38 @@
     <section id="download" class="section-alt">
       <div class="container">
         <div class="section-head reveal">
-          <h2>Download Secure Backup</h2>
-          <p class="lead">Free forever. Pick your platform, or <a href="/securebackup/guide#build" style="text-decoration:underline">build it from source</a>.</p>
+          <h2>Install Secure Backup</h2>
+          <p class="lead">Pick your platform, or <a href="/securebackup/guide#build" style="text-decoration:underline">build it from source</a>.</p>
         </div>
         <div class="grid grid-3">
           <div class="card dl-card reveal" data-os="linux">
             <div class="os"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2c-2.2 0-3.5 1.9-3.5 4.4 0 1.6-.6 2.9-1.6 4.4C5.6 12.6 4.5 14.6 4.5 17c0 1 .3 1.9.9 2.6-.6.4-.9.9-.9 1.4 0 .8 1.2 1 3 1h9c1.8 0 3-.2 3-1 0-.5-.3-1-.9-1.4.6-.7.9-1.6.9-2.6 0-2.4-1.1-4.4-2.4-6.2-1-1.5-1.6-2.8-1.6-4.4C15.5 3.9 14.2 2 12 2z"/><circle cx="10.3" cy="7" r=".6"/><circle cx="13.7" cy="7" r=".6"/></svg><h3>Linux</h3><span class="badge green">Supported</span></div>
             <p>Ubuntu 22.04+, Debian 12+, Fedora 38+ and most modern distributions. x64 and ARM64.</p>
             <div class="actions">
-              <a class="btn btn-primary" id="dl-deb" href="https://github.com/abdulwalidal/secure-backup/releases/latest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>.deb (Ubuntu, Debian)</a>
-              <a class="btn btn-secondary" id="dl-appimage" href="https://github.com/abdulwalidal/secure-backup/releases/latest">AppImage (any distro)</a>
-              <a class="btn btn-secondary" id="dl-rpm" href="https://github.com/abdulwalidal/secure-backup/releases/latest">.rpm (Fedora, openSUSE)</a>
+              <a class="btn btn-primary" id="dl-deb" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>.deb (Ubuntu, Debian)</a>
+              <a class="btn btn-secondary" id="dl-appimage" hidden>AppImage (any distro)</a>
+              <a class="btn btn-secondary" id="dl-rpm" hidden>.rpm (Fedora, openSUSE)</a>
             </div>
-            <p class="alt-links">ARM64: <a id="dl-deb-arm" href="https://github.com/abdulwalidal/secure-backup/releases/latest">.deb</a> · <a id="dl-rpm-arm" href="https://github.com/abdulwalidal/secure-backup/releases/latest">.rpm</a> · <a id="dl-appimage-arm" href="https://github.com/abdulwalidal/secure-backup/releases/latest">AppImage</a></p>
+            <p class="alt-links" hidden>ARM64: <a id="dl-deb-arm" hidden>.deb</a> · <a id="dl-rpm-arm" hidden>.rpm</a> · <a id="dl-appimage-arm" hidden>AppImage</a></p>
           </div>
           <div class="card dl-card reveal" data-os="windows">
             <div class="os"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5 10.5 4.4v7.1H3zM12 4.2 21 3v8.5h-9zM3 12.5h7.5v7.1L3 18.5zM12 12.5h9V21l-9-1.2z"/></svg><h3>Windows</h3><span class="badge green">Supported</span></div>
             <p>Windows 10 (1803+) and Windows 11, x64. Uses the built-in WebView2 runtime.</p>
             <div class="actions">
-              <a class="btn btn-primary" id="dl-exe" href="https://github.com/abdulwalidal/secure-backup/releases/latest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>Installer (.exe)</a>
-              <a class="btn btn-secondary" id="dl-msi" href="https://github.com/abdulwalidal/secure-backup/releases/latest">.msi (IT / managed installs)</a>
+              <a class="btn btn-primary" id="dl-exe" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>Installer (.exe)</a>
+              <a class="btn btn-secondary" id="dl-msi" hidden>.msi (IT / managed installs)</a>
             </div>
           </div>
           <div class="card dl-card reveal" data-os="macos">
             <div class="os"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.4 12.6c0-2.5 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.8-1.7 0-3.2 1-4.1 2.5-1.7 3-.4 7.4 1.3 9.8.8 1.2 1.8 2.5 3 2.5 1.2-.1 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.3-.9-2.2-4z"/><path d="M14.3 4.9c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4z"/></svg><h3>macOS</h3><span class="badge amber">Preview</span></div>
             <p>macOS 11+, one universal download for Intel and Apple Silicon. Not yet tested on real hardware.</p>
             <div class="actions">
-              <a class="btn btn-secondary" id="dl-dmg" href="https://github.com/abdulwalidal/secure-backup/releases/latest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>Disk image (.dmg)</a>
+              <a class="btn btn-secondary" id="dl-dmg" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>Disk image (.dmg)</a>
               <a class="btn btn-secondary" href="/securebackup/guide#build">Build from source</a>
             </div>
           </div>
         </div>
-        <p class="release-line" id="release-line">Installers are published on the <a href="https://github.com/abdulwalidal/secure-backup/releases">GitHub releases page</a>.</p>
+        <p class="release-line" id="release-line">Check available installers on the <a href="https://github.com/abdulwalidal/secure-backup/releases">GitHub releases page</a>.</p>
         <p class="release-line"><a class="btn btn-secondary btn-sm" href="https://github.com/abdulwalidal/secure-backup/releases">All releases and older versions</a></p>
       </div>
     </section>
@@ -248,7 +246,7 @@
           <h2>Protect your files in five minutes</h2>
           <p class="lead">Install, pick a folder, set a password. Your first encrypted, verified backup is one click away.</p>
           <div class="hero-cta" style="margin-top:0">
-            <a class="btn btn-primary" href="#download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>Download free</a>
+            <a class="btn btn-primary" href="#download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>Installation options</a>
             <a class="btn btn-secondary" href="/securebackup/guide">Read the guide</a>
           </div>
         </div>

@@ -52,19 +52,6 @@
     });
   });
 
-  // Reveal on scroll
-  var revealEls = document.querySelectorAll(".reveal");
-  if ("IntersectionObserver" in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (en.isIntersecting) { en.target.classList.add("visible"); io.unobserve(en.target); }
-      });
-    }, { rootMargin: "0px 0px -8% 0px" });
-    revealEls.forEach(function (el) { io.observe(el); });
-  } else {
-    revealEls.forEach(function (el) { el.classList.add("visible"); });
-  }
-
   // Footer year
   document.querySelectorAll("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
 
@@ -77,7 +64,7 @@
   if (os) {
     var card = document.querySelector('[data-os="' + os + '"]');
     if (card) card.classList.add("recommended");
-    if (heroLabel) heroLabel.textContent = "Download for " + osNames[os];
+
   }
 
   // Release files are named Secure-Backup-<version>-<os>-<arch>.<ext>
@@ -97,30 +84,46 @@
   if (os === "linux" && /aarch64|arm64/i.test(ua)) primaryFor.linux = "dl-appimage-arm";
   var releaseLine = document.getElementById("release-line");
 
-  if (!document.getElementById("downloads")) return;
+  if (!releaseLine) return;
+
+  function showInstallGuide(message) {
+    var guide = document.createElement("a");
+    guide.href = "/securebackup/guide#build";
+    guide.textContent = "Build from source";
+    releaseLine.replaceChildren(message + " ", guide);
+  }
+
   fetch("https://api.github.com/repos/" + REPO + "/releases/latest", { headers: { Accept: "application/vnd.github+json" } })
-    .then(function (r) { return r.ok ? r.json() : null; })
-    .then(function (rel) {
-      if (!rel || !rel.assets) {
-        if (releaseLine) releaseLine.innerHTML = 'No installers are published yet. <a href="guide#install">Build from source</a> in a few minutes, or watch the <a href="' + RELEASES + '">releases page</a>.';
+    .then(function (response) {
+      if (response.status === 404) return null;
+      if (!response.ok) throw new Error("Release lookup unavailable");
+      return response.json();
+    })
+    .then(function (release) {
+      if (!release || !release.assets.length) {
+        showInstallGuide("No installers have been published yet.");
         return;
       }
-      rel.assets.forEach(function (asset) {
+      release.assets.forEach(function (asset) {
         Object.keys(matchers).forEach(function (id) {
-          if (matchers[id].test(asset.name)) {
-            var el = document.getElementById(id);
-            if (el) { el.href = asset.browser_download_url; el.removeAttribute("aria-disabled"); }
-          }
+          if (!matchers[id].test(asset.name)) return;
+          var link = document.getElementById(id);
+          if (!link) return;
+          link.href = asset.browser_download_url;
+          link.hidden = false;
+          var alternatives = link.closest(".alt-links");
+          if (alternatives) alternatives.hidden = false;
         });
       });
-      if (releaseLine) {
-        var date = rel.published_at ? new Date(rel.published_at).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" }) : "";
-        releaseLine.innerHTML = "Latest release: <strong>" + (rel.tag_name || "") + "</strong>" + (date ? " · " + date : "") + ' · <a href="' + (rel.html_url || RELEASES) + '">Release notes</a>';
-      }
-      if (os && hero) {
-        var primary = document.getElementById(primaryFor[os]);
-        if (primary && primary.href && primary.href.indexOf("/releases/download/") !== -1) hero.href = primary.href;
+      var notes = document.createElement("a");
+      notes.href = release.html_url;
+      notes.textContent = "Release notes";
+      releaseLine.replaceChildren("Latest release " + release.tag_name + " · ", notes);
+      var primary = os && document.getElementById(primaryFor[os]);
+      if (primary && !primary.hidden && hero && heroLabel) {
+        hero.href = primary.href;
+        heroLabel.textContent = "Download for " + osNames[os];
       }
     })
-    .catch(function () { /* offline or rate-limited: links keep pointing at the releases page */ });
+    .catch(function () { showInstallGuide("Installer availability could not be checked."); });
 })();
